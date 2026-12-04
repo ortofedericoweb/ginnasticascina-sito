@@ -1,0 +1,112 @@
+---
+// Recensioni (B7): testi presi da Google, senza widget esterni.
+// Niente dati strutturati Review: Google non mostra le recensioni pubblicate dal sito stesso.
+import Icon from './Icon.astro';
+import { recensioni, recensioniUrl } from '../data/site';
+const tilt = [-2, 1.5, -1, 2];
+---
+
+<section class="rev theme-orange section" aria-labelledby="rev-t">
+  <div class="wrap">
+    <div class="rev__head">
+      <p class="eyebrow">Recensioni su Google</p>
+      <h2 id="rev-t" class="display h-lg">Lo dicono<br /><span class="sticker" style="--tilt:2deg">loro</span></h2>
+    </div>
+    <ul role="list" class="rev__list">
+      {
+        recensioni.map((r, i) => (
+          <li class="rev__card" style={`--r:${tilt[i % tilt.length]}deg`} data-reveal>
+            <figure>
+              <p class="rev__stars" aria-label="5 stelle su 5">
+                <span aria-hidden="true">★★★★★</span>
+              </p>
+              <blockquote>
+                <p>“{r.testo}”</p>
+              </blockquote>
+              <figcaption>
+                {r.autore} <span>· recensione Google</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="link-arrow rev__all" href={recensioniUrl} target="_blank" rel="noopener">
+      Leggi tutte le recensioni su Google <Icon name="arrow" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .rev {
+    overflow: hidden;
+  }
+  .rev__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+  .rev__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    align-items: start;
+  }
+  .rev__card:nth-child(even) {
+    margin-top: clamp(1rem, 3vw, 3.5rem);
+  }
+  .rev__card figure {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--paper);
+    transform: rotate(var(--r));
+    box-shadow: 0 24px 50px -24px rgb(21 17 13 / 0.6);
+  }
+  .rev__card:nth-child(even) figure {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .rev__stars {
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    font-size: 1.1rem;
+  }
+  .rev__card:nth-child(even) .rev__stars {
+    color: var(--orange-deep);
+  }
+  blockquote p {
+    font-family: var(--f-display);
+    font-stretch: 105%;
+    font-weight: 600;
+    font-size: var(--t-lg);
+    line-height: 1.3;
+  }
+  figcaption {
+    font-weight: 700;
+    font-size: var(--t-sm);
+  }
+  figcaption span {
+    font-weight: 400;
+    opacity: 0.75;
+  }
+  .rev__all {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+    color: var(--ink);
+  }
+  @media (max-width: 1000px) {
+    .rev__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .rev__list {
+      grid-template-columns: 1fr;
+    }
+    .rev__card:nth-child(even) {
+      margin-top: 0;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import Marquee from '../components/Marquee.astro';
 import LazyVideo from '../components/LazyVideo.astro';
 import Faq from '../components/Faq.astro';
+import Recensioni from '../components/Recensioni.astro';
 import ProvaSection from '../components/ProvaSection.astro';
 import { corsi, faq, site } from '../data/site';
 import { poster, foto } from '../data/media';
@@ -222,7 +223,8 @@ const faqLd = {
       </div>
     </section>
 
-    <!-- B7: recensioni Google, da inserire quando Federico invia i testi -->
+    <!-- B7: recensioni Google -->
+    <Recensioni />
 
     <Faq />
     <ProvaSection />
