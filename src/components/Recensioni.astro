@@ -17,7 +17,8 @@ const tilt = [-2, 1.5, -1, 2];
         recensioni.map((r, i) => (
           <li class="rev__card" style={`--r:${tilt[i % tilt.length]}deg`} data-reveal>
             <figure>
-              <p class="rev__stars" aria-label="5 stelle su 5">
+              <p class="rev__stars">
+                <span class="sr-only">5 stelle su 5</span>
                 <span aria-hidden="true">★★★★★</span>
               </p>
               <blockquote>
