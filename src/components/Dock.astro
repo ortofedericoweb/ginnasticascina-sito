@@ -1,0 +1,142 @@
+---
+// Barra fissa in basso (B2): compare dopo la prima schermata, sparisce vicino al modulo
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<aside class="dock" data-dock aria-label="Prenota una lezione di prova">
+  <a href="/contatti/#prova" class="dock__main" data-dock-cta>
+    <span class="dock__pulse" aria-hidden="true"></span>
+    <span class="dock__txt">
+      <strong>Lezione di prova gratuita</strong>
+      <span>Ti richiamiamo noi</span>
+    </span>
+    <span class="dock__go">Prenota <Icon name="arrow" /></span>
+  </a>
+  <a class="dock__tel" href={`tel:${site.phone.replace(/\s/g, '')}`} aria-label={`Chiama ${site.phoneDisplay}`}>
+    <Icon name="phone" size="1.25rem" />
+  </a>
+</aside>
+
+<style>
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    gap: 0.5rem;
+    align-items: stretch;
+    width: min(31rem, calc(100% - 1.5rem));
+    translate: -50% 0;
+    transform: translateY(calc(100% + 2rem));
+    transition: transform 0.6s var(--ease-expo);
+    pointer-events: none;
+  }
+  .dock[data-show] {
+    transform: none;
+    pointer-events: auto;
+  }
+  .dock__main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow:
+      0 10px 30px rgb(0 0 0 / 0.35),
+      0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+  .dock__pulse {
+    position: relative;
+    width: 0.6rem;
+    height: 0.6rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dock__pulse::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 2s var(--ease-enter) infinite;
+    }
+  }
+  @keyframes pulse {
+    to {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+  .dock__txt {
+    display: grid;
+    line-height: 1.15;
+    min-width: 0;
+  }
+  .dock__txt strong {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  .dock__txt span {
+    font-size: 0.8125rem;
+    color: var(--muted-light);
+  }
+  .dock__go {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.8rem 1.1rem;
+    border-radius: 999px;
+    background: var(--orange);
+    font-family: var(--f-display);
+    font-stretch: 118%;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: transform 0.16s var(--ease-enter);
+  }
+  .dock__main:active .dock__go {
+    transform: scale(0.96);
+  }
+  .dock__tel {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--ink);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  }
+  .dock__main {
+    min-width: 0;
+  }
+  @media (max-width: 440px) {
+    .dock__tel {
+      display: none;
+    }
+  }
+  @media (max-width: 380px) {
+    .dock__txt span {
+      display: none;
+    }
+    .dock__txt strong {
+      font-size: 0.875rem;
+      white-space: normal;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dock {
+      transition: none;
+    }
+  }
+</style>

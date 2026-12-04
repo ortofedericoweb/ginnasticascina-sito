@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const agg = '4 dicembre 2026';
+---
+
+<Base
+  title="Informativa privacy e cookie | Ginnasticascina"
+  description="Come la A.S.D. Ginnastica Cascina tratta i dati inviati con il modulo di contatto. Il sito non usa cookie di profilazione né strumenti di tracciamento."
+>
+  <section class="page-hero theme-ink">
+    <div class="wrap">
+      <p class="eyebrow">Privacy</p>
+      <h1 class="display h-lg">Informativa privacy e cookie</h1>
+      <p class="lead">In breve: usiamo i tuoi dati solo per richiamarti, non usiamo cookie di tracciamento e non vendiamo nulla a nessuno.</p>
+    </div>
+  </section>
+
+  <section class="section theme-paper">
+    <div class="wrap">
+      <article class="prose">
+        <p>
+          Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (“GDPR”). Ultimo aggiornamento: {agg}.
+        </p>
+
+        <h2>Titolare del trattamento</h2>
+        <p>
+          {site.legalName}, {site.address.street}, {site.address.postalCode} {site.address.city} ({site.address.province}),
+          codice fiscale {site.cf}, partita IVA {site.piva}. Email <a href={`mailto:${site.email}`}>{site.email}</a>, telefono {site.phoneDisplay}.
+        </p>
+
+        <h2>Quali dati trattiamo</h2>
+        <h3>Modulo “Prenota una lezione di prova”</h3>
+        <p>
+          Nome e cognome, telefono, email (facoltativa), corso scelto, per chi è la prova, età (facoltativa), fascia oraria
+          preferita e l’eventuale messaggio. Se compili il modulo per un figlio o una figlia minorenne, lo fai in quanto
+          genitore o persona che ne ha la responsabilità.
+        </p>
+        <h3>Dati tecnici</h3>
+        <p>
+          Come ogni sito, il server registra in automatico alcuni dati tecnici (indirizzo IP, data e ora, pagina richiesta,
+          tipo di browser) per motivi di sicurezza e funzionamento. Per bloccare gli invii automatici del modulo conserviamo
+          per un’ora un’impronta cifrata dell’indirizzo IP, poi la cancelliamo.
+        </p>
+
+        <h2>Perché li trattiamo e su quale base</h2>
+        <ul>
+          <li>
+            Per ricontattarti e organizzare la lezione di prova che hai chiesto: base giuridica, l’esecuzione di misure
+            precontrattuali adottate su tua richiesta (art. 6.1.b GDPR).
+          </li>
+          <li>
+            Per la sicurezza del sito e per prevenire abusi: base giuridica, il nostro legittimo interesse (art. 6.1.f GDPR).
+          </li>
+        </ul>
+        <p>
+          Non usiamo i dati per pubblicità, non li vendiamo e non li cediamo a terzi. Il conferimento è facoltativo, ma senza
+          nome e telefono non possiamo richiamarti.
+        </p>
+
+        <h2>Per quanto tempo</h2>
+        <p>
+          Teniamo le richieste del modulo per il tempo necessario a fissare la prova e comunque non oltre 12 mesi dall’invio.
+          Se poi ti iscrivi, i dati dell’iscrizione sono trattati secondo l’informativa che ricevi al momento del tesseramento.
+        </p>
+
+        <h2>Chi li tratta</h2>
+        <p>
+          I dati sono trattati dal personale della società incaricato di gestire le richieste. Il sito e la posta elettronica
+          sono ospitati da Hostinger International Ltd., che agisce come responsabile del trattamento con server nell’Unione
+          Europea.
+        </p>
+
+        <h2>Cookie e strumenti di tracciamento</h2>
+        <p>
+          Questo sito <strong>non usa cookie</strong> di profilazione, di statistica o di terze parti, né altri strumenti di
+          tracciamento. Font, immagini e video sono serviti dal nostro server, senza chiamate a servizi esterni. Per questo non
+          ti mostriamo nessun banner dei cookie.
+        </p>
+        <p>
+          Alcuni collegamenti portano a siti esterni (Google Maps, i nostri profili social, la piattaforma di iscrizione
+          cloud32.it): quando li apri valgono le informative di quei siti.
+        </p>
+
+        <h2>I tuoi diritti</h2>
+        <p>
+          Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento,
+          opporti o riceverne copia (articoli 15–22 GDPR), scrivendo a <a href={`mailto:${site.email}`}>{site.email}</a>.
+          Se ritieni che il trattamento violi la normativa puoi presentare reclamo al Garante per la protezione dei dati
+          personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,140 @@
+---
+// Sezione arancio con passi e modulo: la destinazione di tutti i pulsanti del sito
+import ContactForm from './ContactForm.astro';
+import { site } from '../data/site';
+interface Props {
+  corso?: string;
+  titolo?: string;
+  brush?: boolean;
+}
+const { corso, titolo = 'Prenota la tua lezione di prova', brush = true } = Astro.props;
+const passi = [
+  { t: 'Compili il modulo', d: 'Ci vuole un minuto. Ci basta un nome, un telefono e il corso che ti incuriosisce.' },
+  { t: 'Ti richiamiamo noi', d: 'Fissiamo insieme giorno e orario del gruppo più adatto a te.' },
+  { t: 'Vieni ad allenarti', d: 'Abiti comodi, una bottiglia d’acqua. La prima lezione è gratuita.' },
+];
+---
+
+<section class="prova theme-orange" id="prova" aria-labelledby="prova-t" data-dock-hide>
+  <div class="wrap prova__in">
+    <div class="prova__aside">
+      <p class="eyebrow">Lezione di prova gratuita</p>
+      <h2 id="prova-t" class="display h-lg prova__title">
+        {titolo}
+        {brush && <span class="brush prova__brush" aria-hidden="true">dai, prova!</span>}
+      </h2>
+      <ol role="list" class="prova__steps">
+        {
+          passi.map((p, i) => (
+            <li>
+              <span class="prova__n">{i + 1}</span>
+              <div>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="prova__where">
+        {site.address.street}, {site.address.city} ({site.address.province}) · a 20 minuti da Pisa
+      </p>
+    </div>
+    <div class="prova__card">
+      <ContactForm corso={corso} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .prova {
+    padding-block: var(--section);
+    position: relative;
+    overflow: hidden;
+  }
+  .prova__in {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 1rem + 5vw, 7rem);
+    align-items: start;
+  }
+  .prova__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .prova__title {
+    position: relative;
+    margin-top: 1.25rem;
+  }
+  .prova__brush {
+    position: absolute;
+    right: 0;
+    bottom: -0.55em;
+    font-size: 0.6em;
+    color: var(--ink);
+    transform: rotate(-8deg);
+  }
+  .prova__steps {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .prova__steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .prova__n {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--orange);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-stretch: 100%;
+  }
+  .prova__steps h3 {
+    font-family: var(--f-display);
+    font-stretch: 115%;
+    font-weight: 700;
+    font-size: var(--t-lg);
+    line-height: 1.15;
+  }
+  .prova__steps p {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    max-width: 36ch;
+  }
+  .prova__where {
+    margin-top: 2.5rem;
+    font-weight: 600;
+    font-size: var(--t-sm);
+  }
+  .prova__card {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 0.8rem + 2.5vw, 3rem);
+    box-shadow: 0 30px 60px -20px rgb(70 30 0 / 0.45);
+    --muted: var(--muted-light);
+    --line: var(--line-light);
+  }
+  @media (max-width: 900px) {
+    .prova__in {
+      grid-template-columns: 1fr;
+    }
+    .prova__aside {
+      position: static;
+    }
+    .prova__brush {
+      position: static;
+      display: block;
+      width: max-content;
+      margin: 0.3em 0 0 0.4em;
+    }
+  }
+</style>

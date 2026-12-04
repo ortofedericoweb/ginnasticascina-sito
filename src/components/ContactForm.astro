@@ -1,0 +1,389 @@
+---
+// Modulo "Prenota una lezione di prova". Invia a /invia.php (PHP su Hostinger).
+// Funziona anche senza JavaScript: il PHP risponde con un reindirizzamento a /grazie/.
+import Icon from './Icon.astro';
+import { corsi, site } from '../data/site';
+interface Props {
+  corso?: string; // slug preselezionato
+  id?: string;
+}
+const { corso, id = 'modulo-prova' } = Astro.props;
+---
+
+<form class="cf" id={id} action="/invia.php" method="post" data-form novalidate>
+  <div class="cf__grid">
+    <div class="cf__field cf__field--full">
+      <label for={`${id}-nome`}>Nome e cognome <span aria-hidden="true">*</span></label>
+      <input id={`${id}-nome`} name="nome" type="text" autocomplete="name" required maxlength="80" />
+    </div>
+    <div class="cf__field">
+      <label for={`${id}-tel`}>Telefono <span aria-hidden="true">*</span></label>
+      <input
+        id={`${id}-tel`}
+        name="telefono"
+        type="tel"
+        autocomplete="tel"
+        inputmode="tel"
+        required
+        minlength="6"
+        maxlength="20"
+        pattern="[0-9+ ()./-]{6,20}"
+        aria-describedby={`${id}-tel-h`}
+      />
+      <small id={`${id}-tel-h`}>Ti richiamiamo qui per fissare la prova.</small>
+    </div>
+    <div class="cf__field">
+      <label for={`${id}-email`}>Email <span class="cf__opt">(facoltativa)</span></label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" maxlength="120" />
+    </div>
+    <div class="cf__field cf__field--full">
+      <label for={`${id}-corso`}>Che corso vuoi provare? <span aria-hidden="true">*</span></label>
+      <div class="cf__select">
+        <select id={`${id}-corso`} name="corso" required>
+          <option value="" disabled selected={!corso}>Scegli un corso</option>
+          {
+            corsi.map((c) => (
+              <option value={c.nome} selected={c.slug === corso}>
+                {c.nome}
+              </option>
+            ))
+          }
+          <option value="Non so ancora">Non so ancora, consigliatemi voi</option>
+        </select>
+        <Icon name="arrow-down" />
+      </div>
+    </div>
+    <fieldset class="cf__field cf__field--full cf__chips">
+      <legend>La prova è per</legend>
+      <label><input type="radio" name="per_chi" value="Per me" checked /> <span>Me</span></label>
+      <label><input type="radio" name="per_chi" value="Per mio figlio o mia figlia" /> <span>Mio figlio o mia figlia</span></label>
+    </fieldset>
+    <div class="cf__field">
+      <label for={`${id}-eta`}>Età di chi fa la prova <span class="cf__opt">(facoltativa)</span></label>
+      <input id={`${id}-eta`} name="eta" type="text" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{1,3}" />
+    </div>
+    <div class="cf__field">
+      <label for={`${id}-quando`}>Quando preferisci che ti chiamiamo? <span class="cf__opt">(facoltativo)</span></label>
+      <div class="cf__select">
+        <select id={`${id}-quando`} name="quando">
+          <option value="Indifferente">Indifferente</option>
+          <option value="Mattina">Mattina</option>
+          <option value="Pomeriggio">Pomeriggio</option>
+          <option value="Sera">Sera</option>
+        </select>
+        <Icon name="arrow-down" />
+      </div>
+    </div>
+    <div class="cf__field cf__field--full">
+      <label for={`${id}-msg`}>Vuoi dirci qualcosa? <span class="cf__opt">(facoltativo)</span></label>
+      <textarea id={`${id}-msg`} name="messaggio" rows="3" maxlength="1500"></textarea>
+    </div>
+
+    <!-- Campo trappola per i bot: invisibile alle persone -->
+    <div class="cf__hp" aria-hidden="true">
+      <label for={`${id}-web`}>Sito web</label>
+      <input id={`${id}-web`} name="sito_web" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="ts" value="" data-ts />
+
+    <div class="cf__field cf__field--full cf__check">
+      <input id={`${id}-privacy`} name="privacy" type="checkbox" value="1" required />
+      <label for={`${id}-privacy`}>
+        Ho letto l’<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento a essere ricontattato per la lezione di prova. <span aria-hidden="true">*</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="cf__actions">
+    <button type="submit" class="btn btn--lg btn--ink" data-submit>
+      <span data-label>Prenota la prova gratuita</span>
+      <span class="btn__arrow"><Icon name="arrow" /></span>
+    </button>
+    <p class="cf__alt">
+      Preferisci telefonare? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a>
+    </p>
+  </div>
+  <p class="cf__status" role="status" aria-live="polite" data-status></p>
+</form>
+
+<script>
+  const msgs: Record<string, string> = {
+    valueMissing: 'Questo campo è obbligatorio.',
+    typeMismatch: 'Controlla il formato.',
+    patternMismatch: 'Controlla il formato.',
+    tooShort: 'Il valore è troppo corto.',
+  };
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
+    const ts = form.querySelector<HTMLInputElement>('[data-ts]');
+    if (ts) ts.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = btn.querySelector<HTMLElement>('[data-label]')!;
+
+    function showError(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
+      const field = el.closest('.cf__field');
+      if (!field) return;
+      let err = field.querySelector<HTMLElement>('.cf__err');
+      if (el.validity.valid) {
+        err?.remove();
+        el.removeAttribute('aria-invalid');
+        return;
+      }
+      const key = Object.keys(msgs).find((k) => el.validity[k as keyof ValidityState]) ?? 'typeMismatch';
+      if (!err) {
+        err = document.createElement('span');
+        err.className = 'cf__err';
+        err.id = el.id + '-err';
+        field.append(err);
+      }
+      err.textContent = el.type === 'checkbox' ? 'Serve il consenso per poterti ricontattare.' : msgs[key];
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), err.id].filter(Boolean).join(' '));
+    }
+
+    form.addEventListener('blur', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.matches('input, select, textarea') && t.value) showError(t);
+    }, true);
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.hasAttribute('aria-invalid')) showError(t);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll<HTMLInputElement>('input:not([type=hidden]):not([name=sito_web]), select, textarea')];
+      fields.forEach(showError);
+      const firstBad = fields.find((f) => !f.validity.valid);
+      if (firstBad) {
+        firstBad.focus();
+        status.textContent = 'Controlla i campi evidenziati.';
+        return;
+      }
+      btn.disabled = true;
+      label.textContent = 'Invio in corso…';
+      status.textContent = '';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          window.location.href = '/grazie/';
+          return;
+        }
+        throw new Error(data.error || 'Invio non riuscito.');
+      } catch (err) {
+        status.textContent = `${(err as Error).message} Riprova tra poco o chiamaci allo 050 700022.`;
+        btn.disabled = false;
+        label.textContent = 'Prenota la prova gratuita';
+      }
+    });
+  });
+</script>
+
+<style>
+  .cf {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .cf__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+  .cf__field {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  .cf__field--full {
+    grid-column: 1 / -1;
+  }
+  .cf label,
+  .cf legend {
+    font-weight: 600;
+    font-size: var(--t-sm);
+  }
+  .cf__opt {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .cf small {
+    font-size: var(--t-xs);
+    color: var(--muted);
+  }
+  .cf input:not([type='checkbox'], [type='radio']),
+  .cf select,
+  .cf textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line);
+    background: rgb(255 255 255 / 0.55);
+    color: var(--ink);
+    font-size: 1rem; /* niente zoom automatico su iPhone */
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .theme-ink .cf input:not([type='checkbox'], [type='radio']),
+  .theme-ink .cf select,
+  .theme-ink .cf textarea {
+    background: var(--ink-2);
+    color: var(--paper);
+  }
+  .cf option {
+    background-color: #fff;
+    color: var(--ink);
+  }
+  .cf textarea {
+    resize: vertical;
+    min-height: 6rem;
+  }
+  .cf input:focus-visible,
+  .cf select:focus-visible,
+  .cf textarea:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 1px;
+    border-color: var(--ink);
+  }
+  .theme-ink .cf input:focus-visible,
+  .theme-ink .cf select:focus-visible,
+  .theme-ink .cf textarea:focus-visible {
+    outline-color: var(--orange);
+    border-color: var(--orange);
+  }
+  .cf [aria-invalid='true'] {
+    border-color: #8f1d00 !important;
+  }
+  .theme-ink .cf [aria-invalid='true'] {
+    border-color: #ff8a65 !important;
+  }
+  .cf__err {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: #7a1900;
+  }
+  .theme-ink .cf__err {
+    color: #ffab91;
+  }
+  .cf__select {
+    position: relative;
+  }
+  .cf__select select {
+    appearance: none;
+    padding-right: 2.75rem;
+  }
+  .cf__select :global(svg) {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .cf__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cf__chips legend {
+    margin-bottom: 0.4rem;
+  }
+  .cf__chips label {
+    position: relative;
+    cursor: pointer;
+  }
+  .cf__chips input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .cf__chips span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .cf__chips input:checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .theme-ink .cf__chips input:checked + span {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--ink);
+  }
+  .cf__chips input:focus-visible + span {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .cf__check {
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .cf__check input {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.1rem;
+    accent-color: var(--ink);
+  }
+  .theme-ink .cf__check input {
+    accent-color: var(--orange);
+  }
+  .cf__check label {
+    font-weight: 400;
+  }
+  .cf__check .cf__err {
+    grid-column: 2;
+  }
+  .cf__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .cf__actions .btn[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .cf__alt {
+    font-size: var(--t-sm);
+  }
+  .cf__alt a {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cf__status:empty {
+    display: none;
+  }
+  .cf__status {
+    font-weight: 600;
+  }
+  @media (max-width: 560px) {
+    .cf__grid {
+      grid-template-columns: 1fr;
+    }
+    .cf__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

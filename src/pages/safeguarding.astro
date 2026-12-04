@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content } from '../content/safeguarding.md';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Safeguarding: tutela di atleti e minori | Ginnasticascina"
+  description="Modello organizzativo di gestione e controllo dell’attività sportiva dell’ASD Ginnastica Cascina contro abusi, violenze e discriminazioni. Responsabile e modalità di segnalazione."
+>
+  <section class="page-hero theme-ink">
+    <div class="wrap">
+      <p class="eyebrow">Safeguarding</p>
+      <h1 class="display h-lg">Modello organizzativo di gestione e controllo dell’attività sportiva</h1>
+      <p class="lead">ASD Ginnastica Cascina, contro abusi, violenze e discriminazioni sui tesserati.</p>
+    </div>
+  </section>
+
+  <section class="section theme-paper">
+    <div class="wrap sg">
+      <aside class="sg__box" aria-labelledby="resp-t">
+        <h2 id="resp-t">Responsabile contro abusi, violenze e discriminazioni</h2>
+        <p class="sg__name">{site.safeguardingOfficer}</p>
+        <p>
+          Per segnalazioni o dubbi puoi contattare la società al{' '}
+          <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a> o a{' '}
+          <a href={`mailto:${site.email}`}>{site.email}</a>, chiedendo della responsabile. Le segnalazioni sono gestite in modo
+          riservato.
+        </p>
+      </aside>
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sg {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 1rem + 5vw, 6rem);
+    align-items: start;
+  }
+  .sg__box {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .sg__box h2 {
+    font-size: var(--t-sm);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .sg__name {
+    font-family: var(--f-display);
+    font-stretch: 110%;
+    font-weight: 800;
+    font-size: var(--t-xl);
+    line-height: 1.1;
+  }
+  .sg__box a {
+    font-weight: 700;
+  }
+  @media (max-width: 900px) {
+    .sg {
+      grid-template-columns: 1fr;
+    }
+    .sg__box {
+      position: static;
+    }
+  }
+</style>

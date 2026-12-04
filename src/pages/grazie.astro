@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Richiesta inviata | Ginnasticascina"
+  description="Abbiamo ricevuto la tua richiesta di lezione di prova. Ti richiamiamo presto."
+  noindex
+  dock={false}
+>
+  <section class="page-hero theme-orange ok">
+    <div class="wrap">
+      <p class="eyebrow">Richiesta ricevuta</p>
+      <h1 class="display h-xl">Grazie!<br />Ci sentiamo<br />presto.</h1>
+      <p class="lead">
+        Ti richiamiamo al numero che ci hai lasciato per fissare giorno e orario della lezione di prova. Se hai fretta,
+        chiamaci allo <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a>.
+      </p>
+      <div class="ok__btns">
+        <a href="/corsi/" class="btn btn--ink">
+          Intanto guarda i corsi
+          <span class="btn__arrow"><Icon name="arrow" /></span>
+        </a>
+        <a href={site.social[0].url} class="link-arrow" target="_blank" rel="noopener">Seguici su Instagram <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ok {
+    min-height: 90svh;
+    display: grid;
+    align-items: center;
+  }
+  .ok .lead {
+    color: var(--ink);
+  }
+  .ok .lead a {
+    font-weight: 700;
+  }
+  .ok__btns {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    align-items: center;
+  }
+</style>

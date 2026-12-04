@@ -1,0 +1,209 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LazyVideo from '../components/LazyVideo.astro';
+import ProvaSection from '../components/ProvaSection.astro';
+import { site, orari } from '../data/site';
+import { foto } from '../data/media';
+const tel = site.phone.replace(/\s/g, '');
+---
+
+<Base
+  title="Chi siamo: palestra a Cascina dal 1992, orari e contatti | Ginnasticascina"
+  description="La Ginnasticascina è la palestra di ginnastica artistica, acrobatica e pole dance di Cascina (Pisa) dal 1992. Orari, indirizzo in Viale Lombardia 1 e contatti."
+>
+  <section class="page-hero theme-ink">
+    <div class="wrap">
+      <p class="eyebrow">Chi siamo</p>
+      <h1 class="display h-xl">Dal {site.founded}<br /><span class="sticker" style="--tilt:-2deg">a Cascina</span></h1>
+      <p class="lead">
+        Una società sportiva dilettantistica nata per far scoprire a tutti il piacere di muoversi: dai più piccoli agli
+        adulti, da chi non ha mai fatto una capovolta a chi prepara le gare.
+      </p>
+    </div>
+  </section>
+
+  <section class="section theme-paper">
+    <div class="wrap story">
+      <div class="story__text">
+        <p class="eyebrow">La nostra storia</p>
+        <h2 class="display h-lg story__h">Più di trent’anni<br />di salti</h2>
+        <div class="prose">
+        <p>
+          Dal 1992 la Ginnasticascina è il punto di riferimento a Cascina e in provincia di Pisa per chi vuole avvicinarsi
+          alla ginnastica artistica, all’acrobatica, alla pole dance e al calisthenics. Oggi i corsi sono sei, con anche
+          danza aerea e tricking, e l’idea è sempre la stessa: allenatori preparati, un ambiente accogliente e progressi che
+          si vedono lezione dopo lezione.
+        </p>
+        <p>
+          Gli allenamenti sono guidati da <strong>{site.coach}</strong> e dal suo staff, che seguono ogni gruppo da vicino e
+          adattano il lavoro all’età e al livello di ciascuno.
+        </p>
+        <p>
+          Teniamo alla sicurezza di tutti, in particolare dei più giovani: abbiamo adottato un{' '}
+          <a href="/safeguarding/">modello di safeguarding</a> contro abusi, violenze e discriminazioni, con una responsabile
+          dedicata.
+        </p>
+        </div>
+      </div>
+      <div class="story__media">
+        <LazyVideo name="disc-artistica" class="story__vid" sizes="(max-width: 900px) 60vw, 26vw" />
+        <figure class="story__ph">
+          <Image src={foto('ginnastica-artistica-parallele')} alt="Ginnasta alle parallele" widths={[300, 450]} sizes="(max-width: 900px) 45vw, 18vw" format="webp" quality={72} loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-ink" id="orari" aria-labelledby="orari-t">
+    <div class="wrap info">
+      <div>
+        <p class="eyebrow">Orari della palestra</p>
+        <h2 id="orari-t" class="display h-lg">Quando<br />siamo aperti</h2>
+        <p class="info__note">
+          Questi sono gli orari di apertura. Gli orari dei singoli corsi dipendono da età e livello: te li diamo quando ti
+          richiamiamo per la prova.
+        </p>
+      </div>
+      <table class="orari">
+        <caption class="sr-only">Orari di apertura della palestra</caption>
+        <tbody>
+          {
+            orari.map((o) => (
+              <tr>
+                <th scope="row">{o.giorno}</th>
+                <td>{'nota' in o ? o.nota : `${o.apre} – ${o.chiude}`}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section theme-paper" id="dove" aria-labelledby="dove-t">
+    <div class="wrap info">
+      <div>
+        <p class="eyebrow">Dove siamo</p>
+        <h2 id="dove-t" class="display h-lg">Viale<br />Lombardia 1</h2>
+      </div>
+      <div class="dove">
+        <p class="dove__addr">
+          {site.address.street}<br />{site.address.postalCode} {site.address.city} ({site.address.province})
+        </p>
+        <p>
+          A Cascina, nella piana tra Pisa e Pontedera: circa 20 minuti in auto da Pisa e comodo anche da Vicopisano,
+          Calcinaia e San Miniato.
+        </p>
+        <div class="dove__btns">
+          <a href={site.mapsUrl} class="btn btn--ink" target="_blank" rel="noopener">
+            Apri in Google Maps
+            <span class="btn__arrow"><Icon name="pin" /></span>
+          </a>
+          <a href={`tel:${tel}`} class="btn btn--ghost">
+            {site.phoneDisplay}
+            <span class="btn__arrow"><Icon name="phone" /></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProvaSection />
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 1rem + 5vw, 7rem);
+    align-items: center;
+  }
+  .story__h {
+    margin: 1.25rem 0 2rem;
+  }
+  .story__text .prose p {
+    font-size: var(--t-lg);
+  }
+  .story__media {
+    position: relative;
+    padding-bottom: 4rem;
+  }
+  :global(.story__vid) {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    width: 78%;
+    transform: rotate(-2deg);
+  }
+  .story__ph {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 48%;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transform: rotate(4deg);
+    box-shadow: 0 20px 40px -16px rgb(21 17 13 / 0.5);
+    border: 6px solid var(--paper);
+  }
+  .story__ph :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 5vw, 7rem);
+    align-items: start;
+  }
+  .info__note {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    max-width: 40ch;
+  }
+  .orari {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-lg);
+  }
+  .orari th,
+  .orari td {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .orari th {
+    font-weight: 600;
+  }
+  .orari td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .dove {
+    display: grid;
+    gap: 1.25rem;
+    font-size: var(--t-lg);
+  }
+  .dove__addr {
+    font-family: var(--f-display);
+    font-stretch: 115%;
+    font-weight: 700;
+    font-size: var(--t-xl);
+    line-height: 1.2;
+  }
+  .dove__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 900px) {
+    .story,
+    .info {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

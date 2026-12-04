@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import LazyVideo from '../../components/LazyVideo.astro';
+import Marquee from '../../components/Marquee.astro';
+import ProvaSection from '../../components/ProvaSection.astro';
+import { corsi, site } from '../../data/site';
+
+const temi = ['theme-ink-2', 'theme-orange', 'theme-paper', 'theme-ink-2', 'theme-orange', 'theme-paper'];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Corsi della Ginnasticascina a Cascina (Pisa)',
+  itemListElement: corsi.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `${site.url}/corsi/${c.slug}/`,
+    name: c.nome,
+  })),
+};
+---
+
+<Base
+  title="Corsi di ginnastica, acrobatica e pole dance a Cascina (Pisa) | Ginnasticascina"
+  description="Tutti i corsi della Ginnasticascina a Cascina, vicino a Pisa: ginnastica artistica, acrobatica, pole dance, danza aerea, tricking e calisthenics. Prima lezione di prova gratuita."
+  jsonLd={[ld]}
+>
+  <section class="page-hero theme-ink">
+    <div class="wrap">
+      <p class="eyebrow">I corsi</p>
+      <h1 class="display h-xl">Scegli come<br /><span class="sticker">vuoi volare</span></h1>
+      <p class="lead">
+        Sei discipline a Cascina, a due passi da Pisa. Tutte si possono iniziare da zero, e la prima lezione è gratuita.
+      </p>
+    </div>
+  </section>
+
+  <Marquee items={corsi.map((c) => c.nome)} tilt={-2} duration={36} />
+
+  <!-- B5: card che si impilano scorrendo -->
+  <section class="stack theme-ink" aria-label="Elenco dei corsi">
+    <div class="wrap">
+      <ol role="list" class="stack__list">
+        {
+          corsi.map((c, i) => (
+            <li class="stack__item" data-stack-card style={`--i:${i}`}>
+              <article class:list={['scard', temi[i]]} data-stack-inner>
+                <LazyVideo name={`disc-${c.video}`} eager={i === 0} class="scard__media" sizes="(max-width: 800px) 90vw, 36vw" widths={[320, 480]} />
+                <div class="scard__body">
+                  <h2 class="display scard__name">
+                    <a href={`/corsi/${c.slug}/`}>{c.nome}</a>
+                  </h2>
+                  <p class="scard__breve">{c.breve}</p>
+                  <ul class="scard__cosa">
+                    {c.cosa.slice(0, 3).map((x) => <li>{x}</li>)}
+                  </ul>
+                  <div class="scard__ctas">
+                    <a href={`/corsi/${c.slug}/`} class="btn" aria-label={`Scopri il corso di ${c.nome}`}>
+                      Scopri il corso
+                      <span class="btn__arrow"><Icon name="arrow" /></span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ProvaSection titolo="Non sai quale scegliere? Provane uno" brush={false} />
+</Base>
+
+<style>
+  .stack {
+    padding-block: var(--section);
+  }
+  .stack__list {
+    display: grid;
+    gap: 2rem;
+  }
+  .stack__item {
+    position: sticky;
+    top: calc(var(--header-h) + 0.5rem + var(--i) * 0.9rem);
+  }
+  .theme-ink-2 {
+    background: var(--ink-2);
+    color: var(--paper);
+    --muted: var(--muted-dark);
+    --line: var(--line-dark);
+    --accent-text: var(--orange);
+  }
+  .scard {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+    padding: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    border-radius: var(--radius);
+    min-height: min(78svh, 44rem);
+    transform-origin: 50% 0;
+    box-shadow: 0 -10px 40px rgb(0 0 0 / 0.25);
+  }
+  :global(.scard__media) {
+    aspect-ratio: 4 / 5;
+    border-radius: calc(var(--radius) * 0.7);
+    max-height: 70svh;
+  }
+  .scard__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: 0.5rem;
+  }
+  .scard__name {
+    font-size: clamp(2.8rem, 1.4rem + 5.5vw, 7rem);
+  }
+  .scard__name a {
+    text-decoration: none;
+  }
+  .scard__breve {
+    font-size: var(--t-lg);
+    max-width: 32ch;
+  }
+  .scard__cosa {
+    padding-left: 1.1em;
+    color: var(--muted);
+    display: grid;
+    gap: 0.35rem;
+  }
+  .scard__cosa li::marker {
+    color: var(--accent-text);
+  }
+  .scard__ctas {
+    margin-top: auto;
+  }
+  .theme-orange .btn {
+    --btn-bg: var(--ink);
+    --btn-fg: var(--paper);
+    --btn-hover: var(--ink-3);
+  }
+  .theme-orange .btn .btn__arrow {
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .theme-paper .btn {
+    --btn-hover: var(--ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-paper .btn:hover {
+      color: var(--paper);
+    }
+  }
+  @media (max-width: 800px) {
+    .scard {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    :global(.scard__media) {
+      aspect-ratio: 16 / 11;
+    }
+    .stack__item {
+      position: relative;
+      top: auto;
+    }
+  }
+</style>

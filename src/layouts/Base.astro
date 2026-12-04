@@ -1,0 +1,123 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Dock from '../components/Dock.astro';
+import { site, orari } from '../data/site';
+
+interface Props {
+  title: string; // titolo completo della pagina
+  description: string;
+  image?: string; // percorso immagine social
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  dock?: boolean;
+  preload?: { href: string; as: string; type?: string; media?: string; imagesrcset?: string; imagesizes?: string }[];
+}
+const { title, description, image = '/og.jpg', noindex = false, jsonLd = [], dock = true, preload = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image, site.url).href;
+
+// Dati strutturati della società, su tutte le pagine
+const club = {
+  '@context': 'https://schema.org',
+  '@type': ['SportsClub', 'LocalBusiness'],
+  '@id': `${site.url}/#club`,
+  name: site.name,
+  alternateName: site.legalName,
+  url: `${site.url}/`,
+  logo: `${site.url}/favicon.svg`,
+  image: `${site.url}/og.jpg`,
+  description:
+    'Palestra di ginnastica artistica, acrobatica, pole dance, danza aerea, tricking e calisthenics a Cascina, in provincia di Pisa. Dal 1992.',
+  telephone: site.phone,
+  email: site.email,
+  foundingDate: String(site.founded),
+  taxID: site.cf,
+  vatID: `IT${site.piva}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.city,
+    addressRegion: site.address.province,
+    addressCountry: 'IT',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.mapsUrl,
+  areaServed: site.zone.map((z) => ({ '@type': 'City', name: z })),
+  openingHoursSpecification: orari
+    .filter((o) => 'apre' in o)
+    .map((o) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${o.code}`,
+      opens: (o as { apre: string }).apre,
+      closes: (o as { chiude: string }).chiude,
+    })),
+  sameAs: site.social.map((s) => s.url),
+};
+const ld = [club, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#15110d" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    {preload.map((p) => <link rel="preload" fetchpriority="high" {...p} />)}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="geo.region" content="IT-PI" />
+    <meta name="geo.placename" content="Cascina" />
+    <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="gc-mark" fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round">
+          <path id="gc-half" d="M120 103 L746 189 Q801 197 801 251 L801 407 Q801 459 746 467 L120 553 A7.3 7.3 0 0 1 124 539 L716 432 Q743 427 743 400 L743 258 Q743 231 716 226 L124 117 A7.3 7.3 0 0 1 120 103 Z"></path>
+          <use href="#gc-half" transform="matrix(-1 0 0 1 1612 0)"></use>
+        </g>
+      </defs>
+    </svg>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <Header />
+    <main id="contenuto">
+      <slot />
+    </main>
+    <Footer />
+    {dock && <Dock />}
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

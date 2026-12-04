@@ -1,0 +1,305 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site, corsi } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header class="hdr" data-hdr>
+  <div class="hdr__in">
+    <a href="/" class="hdr__logo" aria-label="Ginnasticascina, torna alla home">
+      <Logo />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Principale">
+      <ul role="list">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hdr__actions">
+      <a class="hdr__tel" href={`tel:${site.phone.replace(/\s/g, '')}`} aria-label={`Chiama ${site.phoneDisplay}`}>
+        <Icon name="phone" />
+        <span>{site.phoneDisplay}</span>
+      </a>
+      <a href="/contatti/#prova" class="btn hdr__cta">
+        Prova gratis
+        <span class="btn__arrow"><Icon name="arrow" /></span>
+      </a>
+      <button class="hdr__burger" popovertarget="menu" aria-label="Apri il menu">
+        <Icon name="menu" size="1.5rem" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" popover class="menu theme-ink">
+  <div class="menu__top">
+    <Logo />
+    <button popovertarget="menu" popovertargetaction="hide" class="menu__close" aria-label="Chiudi il menu">
+      <Icon name="close" size="1.5rem" />
+    </button>
+  </div>
+  <nav aria-label="Menu mobile">
+    <ul role="list" class="menu__main">
+      <li><a href="/">Home</a></li>
+      {
+        nav.map((n) => (
+          <li>
+            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
+              {n.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <ul role="list" class="menu__corsi">
+      {
+        corsi.map((c) => (
+          <li>
+            <a href={`/corsi/${c.slug}/`}>{c.nome}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="menu__foot">
+    <a href="/contatti/#prova" class="btn btn--lg">
+      Prenota la prova gratuita
+      <span class="btn__arrow"><Icon name="arrow" /></span>
+    </a>
+    <a class="menu__tel" href={`tel:${site.phone.replace(/\s/g, '')}`}><Icon name="phone" /> {site.phoneDisplay}</a>
+  </div>
+</div>
+
+<style>
+  .hdr {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    color: var(--paper);
+    transition:
+      transform 0.5s var(--ease-expo),
+      background-color 0.3s ease;
+  }
+  .hdr[data-scrolled] {
+    background: rgb(21 17 13 / 0.92);
+    box-shadow: 0 1px 0 var(--line-dark);
+  }
+  .hdr[data-hidden] {
+    transform: translateY(-100%);
+  }
+  .hdr__in {
+    height: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .hdr__logo {
+    text-decoration: none;
+    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem);
+    margin-right: auto;
+  }
+  .hdr__nav ul {
+    display: flex;
+    gap: clamp(1rem, 0.5rem + 1.5vw, 2.25rem);
+  }
+  .hdr__nav a {
+    position: relative;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--t-sm);
+    padding-block: 0.5rem;
+  }
+  .hdr__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.1rem;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-expo);
+  }
+  .hdr__nav a[aria-current]::after {
+    transform: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hdr__nav a:hover::after {
+      transform: none;
+      transform-origin: left;
+    }
+  }
+  .hdr__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .hdr__tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-weight: 600;
+    font-size: var(--t-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hdr__tel :global(svg) {
+    color: var(--orange);
+  }
+  .hdr__cta {
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    padding-block: 0.6em;
+  }
+  .hdr__burger {
+    display: none;
+    width: 2.9rem;
+    height: 2.9rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  @media (max-width: 1080px) {
+    .hdr__nav,
+    .hdr__tel span {
+      display: none;
+    }
+    .hdr__tel {
+      display: grid;
+      place-items: center;
+      width: 2.9rem;
+      height: 2.9rem;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1.5px var(--line-dark);
+    }
+    .hdr__burger {
+      display: grid;
+    }
+    .hdr__actions {
+      gap: 0.6rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .hdr__cta {
+      display: none;
+    }
+  }
+
+  /* Menu a tutto schermo (popover nativo: funziona anche senza JS) */
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0 var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transform: translateY(-2%);
+    transition:
+      opacity 0.25s var(--ease-enter),
+      transform 0.4s var(--ease-expo),
+      display 0.4s allow-discrete,
+      overlay 0.4s allow-discrete;
+  }
+  .menu:popover-open {
+    display: flex;
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      transform: translateY(-2%);
+    }
+  }
+  .menu__top {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1rem;
+  }
+  .menu__close {
+    width: 2.9rem;
+    height: 2.9rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .menu__main {
+    margin-top: 2rem;
+  }
+  .menu__main a {
+    display: block;
+    font-family: var(--f-display);
+    font-stretch: 62%;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(3rem, 15vw, 5.5rem);
+    line-height: 0.95;
+    text-decoration: none;
+  }
+  .menu__main a[aria-current] {
+    color: var(--orange);
+  }
+  .menu__corsi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .menu__corsi a {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+    font-size: var(--t-sm);
+    text-decoration: none;
+  }
+  .menu__foot {
+    margin-top: auto;
+    padding-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .menu__tel {
+    display: inline-flex;
+    gap: 0.5em;
+    align-items: center;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

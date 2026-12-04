@@ -1,0 +1,103 @@
+---
+// Fascia di testo che scorre (P1). Solo CSS, si ferma con movimento ridotto.
+interface Props {
+  items: string[];
+  variant?: 'orange' | 'paper' | 'ink';
+  tilt?: number;
+  reverse?: boolean;
+  duration?: number; // secondi per un giro
+  class?: string;
+}
+const { items, variant = 'orange', tilt = 0, reverse = false, duration = 28, class: cls } = Astro.props;
+const loop = [...items, ...items];
+---
+
+<div
+  class:list={['mq', `mq--${variant}`, cls]}
+  style={`--tilt:${tilt}deg;--dur:${duration}s;--dir:${reverse ? 'reverse' : 'normal'}`}
+  aria-hidden="true"
+>
+  <div class="mq__track">
+    {
+      [0, 1].map(() => (
+        <div class="mq__group">
+          {loop.map((t) => (
+            <>
+              <span class="mq__item">{t}</span>
+              <svg class="mq__sep" viewBox="108 86 1396 482">
+                <use href="#gc-mark" />
+              </svg>
+            </>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .mq {
+    --bg: var(--orange);
+    --fg: var(--ink);
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    transform: rotate(var(--tilt));
+    width: 110%;
+    margin-left: -5%;
+    padding-block: clamp(0.6rem, 0.4rem + 0.8vw, 1.1rem);
+    user-select: none;
+  }
+  .mq--paper {
+    --bg: var(--paper);
+    --fg: var(--ink);
+  }
+  .mq--ink {
+    --bg: var(--ink);
+    --fg: var(--paper);
+  }
+  .mq__track {
+    display: flex;
+    width: max-content;
+    animation: mq var(--dur) linear infinite;
+    animation-direction: var(--dir);
+  }
+  .mq__group {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+  .mq__item {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: clamp(1.9rem, 1.2rem + 3.2vw, 4.25rem);
+    line-height: 1;
+    white-space: nowrap;
+    padding-inline: 0.35em;
+  }
+  .mq__sep {
+    width: clamp(2.2rem, 1.6rem + 2.5vw, 4.5rem);
+    flex: none;
+    margin-inline: 0.35em;
+  }
+  .mq--orange .mq__sep {
+    color: var(--ink);
+  }
+  .mq--paper .mq__sep,
+  .mq--ink .mq__sep {
+    color: var(--orange);
+  }
+  @keyframes mq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mq__track {
+      animation: none;
+    }
+  }
+</style>

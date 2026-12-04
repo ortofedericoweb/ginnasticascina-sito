@@ -1,0 +1,7 @@
+﻿node_modules/
+dist/
+.astro/
+claude-skills-export/
+guida-workflow-da-sipsip.md
+*.local
+.env*

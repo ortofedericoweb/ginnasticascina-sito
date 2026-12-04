@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Pagina non trovata | Ginnasticascina" description="La pagina che cerchi non esiste o è stata spostata." noindex>
+  <section class="page-hero theme-ink nf">
+    <div class="wrap">
+      <p class="eyebrow">Errore 404</p>
+      <h1 class="display h-xl">Atterraggio<br /><span class="sticker">sbagliato</span></h1>
+      <p class="lead">La pagina che cerchi non c’è più o è stata spostata. Riparti da qui:</p>
+      <div class="nf__btns">
+        <a href="/" class="btn">Torna alla home <span class="btn__arrow"><Icon name="arrow" /></span></a>
+        <a href="/corsi/" class="btn btn--ghost">Vedi i corsi <span class="btn__arrow"><Icon name="arrow" /></span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 90svh;
+    display: grid;
+    align-items: center;
+  }
+  .nf__btns {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

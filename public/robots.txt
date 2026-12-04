@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /invia.php
+Disallow: /grazie/
+
+Sitemap: https://ginnasticascina.it/sitemap-index.xml

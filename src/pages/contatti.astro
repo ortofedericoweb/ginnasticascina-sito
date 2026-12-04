@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProvaSection from '../components/ProvaSection.astro';
+import { site } from '../data/site';
+const tel = site.phone.replace(/\s/g, '');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: `${site.url}/contatti/`,
+  about: { '@id': `${site.url}/#club` },
+};
+---
+
+<Base
+  title="Contatti e lezione di prova gratuita a Cascina (Pisa) | Ginnasticascina"
+  description="Prenota una lezione di prova gratuita alla Ginnasticascina di Cascina (Pisa): compila il modulo e ti richiamiamo. Telefono 050 700022, Viale Lombardia 1."
+  jsonLd={[ld]}
+  dock={false}
+>
+  <section class="page-hero theme-ink">
+    <div class="wrap ct">
+      <div>
+        <p class="eyebrow">Contatti</p>
+        <h1 class="display h-xl">Parliamone</h1>
+        <p class="lead">Per la lezione di prova il modo più veloce è il modulo qui sotto: ti richiamiamo noi.</p>
+      </div>
+      <ul role="list" class="ct__list">
+        <li>
+          <a href={`tel:${tel}`}>
+            <span class="ct__ic"><Icon name="phone" /></span>
+            <span><small>Telefono</small>{site.phoneDisplay}</span>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`}>
+            <span class="ct__ic"><Icon name="mail" /></span>
+            <span><small>Email</small>{site.email}</span>
+          </a>
+        </li>
+        <li>
+          <a href={site.mapsUrl} target="_blank" rel="noopener">
+            <span class="ct__ic"><Icon name="pin" /></span>
+            <span><small>Indirizzo</small>{site.address.street}, {site.address.city} ({site.address.province})</span>
+          </a>
+        </li>
+        <li>
+          <a href="/chi-siamo/#orari">
+            <span class="ct__ic"><Icon name="clock" /></span>
+            <span><small>Orari</small>Lun–Ven pomeriggio e sera</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <ProvaSection titolo="Prenota la lezione di prova" />
+</Base>
+
+<style>
+  .ct {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 5vw, 6rem);
+    align-items: end;
+  }
+  .ct__list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .ct__list a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: var(--ink-2);
+    text-decoration: none;
+    font-weight: 600;
+    word-break: break-word;
+    transition: background-color 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ct__list a:hover {
+      background: var(--ink-3);
+    }
+  }
+  .ct__list small {
+    display: block;
+    font-weight: 400;
+    font-size: var(--t-xs);
+    color: var(--muted-dark);
+  }
+  .ct__ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--ink);
+  }
+  @media (max-width: 900px) {
+    .ct {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="108 86 1396 482" role="img" aria-label="Ginnasticascina">
+  <defs>
+    <path id="gc-half" d="M120 103 L746 189 Q801 197 801 251 L801 407 Q801 459 746 467 L120 553 A7.3 7.3 0 0 1 124 539 L716 432 Q743 427 743 400 L743 258 Q743 231 716 226 L124 117 A7.3 7.3 0 0 1 120 103 Z"/>
+  </defs>
+  <g fill="#fe7e03" stroke="#fe7e03" stroke-width="7" stroke-linejoin="round">
+    <use href="#gc-half"/>
+    <use href="#gc-half" transform="matrix(-1 0 0 1 1612 0)"/>
+  </g>
+</svg>

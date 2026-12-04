@@ -1,0 +1,278 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import LazyVideo from '../../components/LazyVideo.astro';
+import Marquee from '../../components/Marquee.astro';
+import Faq from '../../components/Faq.astro';
+import ProvaSection from '../../components/ProvaSection.astro';
+import { corsi, faq, site, type Corso } from '../../data/site';
+import { foto } from '../../data/media';
+
+export function getStaticPaths() {
+  return corsi.map((c) => ({ params: { slug: c.slug }, props: { corso: c } }));
+}
+interface Props {
+  corso: Corso;
+}
+const { corso: c } = Astro.props;
+const altri = corsi.filter((x) => x.slug !== c.slug);
+const url = `${site.url}/corsi/${c.slug}/`;
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: `${c.nome} a Cascina (Pisa)`,
+    description: c.intro,
+    url,
+    inLanguage: 'it',
+    provider: { '@id': `${site.url}/#club` },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'onsite',
+      location: {
+        '@type': 'Place',
+        name: site.name,
+        address: `${site.address.street}, ${site.address.postalCode} ${site.address.city} (${site.address.province})`,
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Corsi', item: `${site.url}/corsi/` },
+      { '@type': 'ListItem', position: 3, name: c.nome, item: url },
+    ],
+  },
+];
+---
+
+<Base title={`${c.seoTitle} | Ginnasticascina`} description={c.seoDesc} jsonLd={ld}>
+  <section class="ch theme-ink">
+    <div class="wrap ch__in">
+      <div class="ch__text">
+        <nav aria-label="Percorso" class="crumbs">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/corsi/">Corsi</a>
+        </nav>
+        <h1 class="display ch__h1">
+          {c.nome}
+          <span class="ch__where">a Cascina (Pisa)</span>
+        </h1>
+        <p class="lead">{c.intro}</p>
+        <div class="ch__ctas">
+          <a href="#prova" class="btn btn--lg">
+            Prova {c.nome.toLowerCase()} gratis
+            <span class="btn__arrow"><Icon name="arrow" /></span>
+          </a>
+        </div>
+      </div>
+      <div class="ch__media" data-parallax>
+        <LazyVideo name={`disc-${c.video}`} eager class="ch__video" sizes="(max-width: 900px) 80vw, 34vw" widths={[320, 480, 640]} alt={`${c.nome} alla Ginnasticascina`} />
+      </div>
+    </div>
+  </section>
+
+  <Marquee items={[c.nome, 'Prima lezione gratis', 'Cascina', 'Pisa']} tilt={-2} duration={30} />
+
+  <section class="section theme-paper">
+    <div class="wrap cd">
+      <div>
+        <p class="eyebrow">A lezione</p>
+        <h2 class="display h-lg">Cosa si fa</h2>
+      </div>
+      <ul role="list" class="cd__list">
+        {
+          c.cosa.map((x) => (
+            <li>
+              <span class="cd__ic"><Icon name="check" /></span>
+              {x}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="cd__per">
+        <p class="eyebrow">Per chi è</p>
+        <p class="cd__perText">{c.perChi}</p>
+        <p class="cd__note">
+          Ti mettiamo nel gruppo giusto per età e livello. Gli orari dei gruppi te li diamo quando ti richiamiamo.
+        </p>
+      </div>
+      {
+        c.foto && (
+          <figure class="cd__foto">
+            <Image src={foto(c.foto)} alt={`${c.nome}: un momento di allenamento`} widths={[360, 540, 720]} sizes="(max-width: 900px) 90vw, 30vw" format="webp" quality={72} loading="lazy" />
+          </figure>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section theme-ink altri" aria-labelledby="altri-t">
+    <div class="wrap">
+      <h2 id="altri-t" class="display h-md">Gli altri corsi</h2>
+      <ul role="list" class="altri__list">
+        {
+          altri.map((a) => (
+            <li>
+              <a href={`/corsi/${a.slug}/`}>
+                <span>{a.nome}</span>
+                <Icon name="arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={faq.slice(0, 4)} />
+  <ProvaSection corso={c.slug} titolo={`Prova ${c.nome.toLowerCase()} gratis`} brush={false} />
+</Base>
+
+<style>
+  .ch {
+    padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 5rem));
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+    overflow: hidden;
+  }
+  .ch__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2rem, 1rem + 4vw, 6rem);
+    align-items: center;
+  }
+  .crumbs {
+    font-size: var(--t-sm);
+    color: var(--muted-dark);
+  }
+  .crumbs a {
+    text-decoration: none;
+  }
+  .ch__h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(3.2rem, 1.2rem + 8vw, 9.5rem);
+  }
+  .ch__where {
+    display: block;
+    font-size: 0.32em;
+    font-stretch: 125%;
+    font-weight: 700;
+    color: var(--orange);
+    margin-top: 0.4em;
+    letter-spacing: 0.02em;
+  }
+  .ch__text .lead {
+    margin-top: 1.5rem;
+    color: var(--paper);
+    max-width: 46ch;
+  }
+  .ch__ctas {
+    margin-top: 2rem;
+  }
+  .ch__media {
+    transform: rotate(2.5deg);
+  }
+  :global(.ch__video) {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8);
+  }
+  .cd {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .cd__list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .cd__list li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--t-lg);
+    font-weight: 500;
+  }
+  .cd__ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .cd__per {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .cd__perText {
+    font-family: var(--f-display);
+    font-stretch: 110%;
+    font-weight: 700;
+    font-size: var(--t-xl);
+    line-height: 1.15;
+    max-width: 24ch;
+  }
+  .cd__note {
+    color: var(--muted);
+    max-width: 44ch;
+  }
+  .cd__foto {
+    border-radius: var(--radius);
+    overflow: hidden;
+    transform: rotate(-2deg);
+    box-shadow: 0 30px 60px -25px rgb(21 17 13 / 0.5);
+    max-width: 26rem;
+  }
+  .cd__foto :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .altri__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .altri__list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius-sm);
+    background: var(--ink-2);
+    text-decoration: none;
+    font-family: var(--f-display);
+    font-stretch: 115%;
+    font-weight: 700;
+    font-size: var(--t-lg);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .altri__list a:hover {
+      background: var(--orange);
+      color: var(--ink);
+    }
+  }
+  @media (max-width: 900px) {
+    .ch__in,
+    .cd {
+      grid-template-columns: 1fr;
+    }
+    .ch__media {
+      max-width: 22rem;
+    }
+  }
+</style>
