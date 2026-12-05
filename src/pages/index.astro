@@ -388,7 +388,8 @@ const faqLd = {
 
   /* ---------- Manifesto ---------- */
   .manifesto {
-    padding-top: var(--section);
+    /* Poco spazio sopra: il testo compare subito dopo i gradini */
+    padding-top: clamp(1rem, 0.5rem + 1.5vw, 2.5rem);
     padding-bottom: var(--section);
   }
   .manifesto__h {

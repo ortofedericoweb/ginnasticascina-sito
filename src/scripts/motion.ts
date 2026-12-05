@@ -33,7 +33,7 @@ export function init() {
       .fromTo(
         '[data-steps] i',
         { scaleY: 0 },
-        { scaleY: (i: number) => [0.42, 0.66, 1, 0.66, 0.42][i] ?? 0.5, ease: 'power1.out', duration: 0.55 },
+        { scaleY: (i: number) => [0.22, 0.6, 1, 0.6, 0.22][i] ?? 0.5, ease: 'power1.out', duration: 0.55 },
         0,
       );
   }
