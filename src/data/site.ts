@@ -184,16 +184,16 @@ export const corsi: Corso[] = [
 // Recensioni Google (5/5) fornite da Federico il 04/12/2026. Testo fedele, solo spazi dopo la punteggiatura sistemati.
 export const recensioni = [
   {
-    autore: 'Simone B.',
+    autore: 'Simone',
     testo: 'Si respira l’amore per questa disciplina, ottimi insegnanti, nella palestra… bambini super soddisfatti!!! Bravi!',
   },
   {
-    autore: 'Aaron Montero',
+    autore: 'Aaron',
     testo:
       'Insegnanti molto preparati che riescono a far appassionare i ragazzi sempre di più a questo sport, ve la consiglio vivamente.',
   },
-  { autore: 'Marco Masoni', testo: 'Attività multidisciplinare, ottima competenza.' },
-  { autore: 'Gianluca Branchetti', testo: 'Bella palestra, istruttori giovani e competenti, costi nella norma.' },
+  { autore: 'Marco', testo: 'Attività multidisciplinare, ottima competenza.' },
+  { autore: 'Gianluca', testo: 'Bella palestra, istruttori giovani e competenti, costi nella norma.' },
 ];
 export const recensioniUrl = 'https://www.google.com/maps/search/?api=1&query=Ginnasticascina+Viale+Lombardia+1+Cascina';
 
