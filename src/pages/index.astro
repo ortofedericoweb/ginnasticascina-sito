@@ -112,13 +112,9 @@ const faqLd = {
 
         <div class="manifesto__body">
           <p class="manifesto__lead" data-reveal>
-            Da oltre trent’anni{' '}
-            <span class="chip" style="--cr:-4deg"><Image src={foto('ginnastica-artistica-trave-bambine')} alt="" widths={[120, 240]} sizes="7rem" format="webp" quality={65} loading="lazy" /></span>{' '}
-            la Ginnasticascina è la palestra di chi vuole muoversi in modo diverso.{' '}
+            Da oltre trent’anni la Ginnasticascina è la palestra di chi vuole muoversi in modo diverso.{' '}
             <span class="manifesto__soft">
-              Sei discipline{' '}
-              <span class="chip" style="--cr:3deg"><Image src={foto('pole-dance-gara')} alt="" widths={[120, 240]} sizes="7rem" format="webp" quality={65} loading="lazy" /></span>{' '}
-              per tutte le età, in un ambiente dove nessuno resta indietro.
+              Sei discipline per tutte le età, in un ambiente dove nessuno resta indietro.
             </span>
           </p>
 
@@ -421,7 +417,7 @@ const faqLd = {
     color: var(--ink);
   }
 
-  /* Testo d'apertura grande, con foto dentro la frase, e tre punti in colonna */
+  /* Testo d'apertura grande e centrato, poi tre punti in colonna */
   .manifesto__body {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -429,34 +425,20 @@ const faqLd = {
     margin-top: clamp(3.5rem, 2rem + 6vw, 8rem);
   }
   .manifesto__lead {
-    grid-column: 3 / -1;
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 36ch;
+    text-align: center;
+    text-wrap: balance;
     font-family: var(--f-display);
     font-stretch: 100%;
     font-weight: 600;
     font-size: clamp(1.55rem, 1rem + 2.3vw, 3.4rem);
     line-height: 1.12;
     letter-spacing: -0.015em;
-    text-wrap: pretty;
   }
   .manifesto__soft {
     color: var(--muted);
-  }
-  .chip {
-    display: inline-block;
-    width: 1.9em;
-    height: 0.95em;
-    vertical-align: -0.08em;
-    margin-inline: 0.06em;
-    border-radius: 999px;
-    overflow: hidden;
-    transform: rotate(var(--cr, 0deg));
-    background: var(--paper-2);
-    box-shadow: 0 6px 16px -8px rgb(21 17 13 / 0.5);
-  }
-  .chip :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
   .pillars {
     grid-column: 1 / -1;
@@ -496,11 +478,6 @@ const faqLd = {
   }
   .pillars .link-arrow {
     margin-top: auto;
-  }
-  @media (max-width: 1000px) {
-    .manifesto__lead {
-      grid-column: 1 / -1;
-    }
   }
   @media (max-width: 760px) {
     .pillars {
