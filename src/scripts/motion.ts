@@ -128,12 +128,17 @@ export function init() {
   stack.forEach((card, i) => {
     const next = stack[i + 1];
     if (!next) return;
-    gsap.to(card.querySelector('[data-stack-inner]'), {
-      scale: 0.92,
-      filter: 'brightness(0.6)',
-      ease: 'none',
-      scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
-    });
+    // Partenza esplicita da brightness(1): da "none" GSAP partirebbe da brightness(0) e la card lampeggerebbe di nero
+    gsap.fromTo(
+      card.querySelector('[data-stack-inner]'),
+      { scale: 1, filter: 'brightness(1)' },
+      {
+        scale: 0.92,
+        filter: 'brightness(0.6)',
+        ease: 'none',
+        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
+      },
+    );
   });
 
   /* Media delle pagine corso: leggera parallasse */

@@ -5,11 +5,14 @@ import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { nav, site, corsi } from '../data/site';
-import { poster } from '../data/media';
+import { poster, foto } from '../data/media';
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 const tel = `tel:${site.phone.replace(/\s/g, '')}`;
 const altri = nav.filter((n) => n.href !== '/corsi/');
+// Anteprime della tendina: dove il fotogramma del video non è chiaro si usa una foto
+const anteprima: Record<string, string> = { acrobatica: 'acrobatica-salto-indietro', tricking: 'tricking-calcio-volante' };
+const imgCorso = (video: string) => (anteprima[video] ? foto(anteprima[video]) : poster(`disc-${video}`));
 ---
 
 <header class="hdr" data-hdr>
@@ -45,7 +48,7 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
                 corsi.map((c, i) => (
                   <a href={`/corsi/${c.slug}/`} class="drop__card" data-card={i} hidden={i !== 0} tabindex="-1">
                     <Image
-                      src={poster(`disc-${c.video}`)}
+                      src={imgCorso(c.video)}
                       alt=""
                       widths={[320, 480]}
                       sizes="15rem"
