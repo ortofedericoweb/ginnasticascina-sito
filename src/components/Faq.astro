@@ -112,6 +112,16 @@ const { items = faq } = Astro.props;
       position: static;
     }
   }
+  /* Telefono: titolo e testo centrati, titolo più grande */
+  @media (max-width: 760px) {
+    .faq__head {
+      justify-items: center;
+      text-align: center;
+    }
+    .faq__head h2 {
+      font-size: clamp(3.2rem, 17vw, 5rem);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     details::details-content {
       transition: none;

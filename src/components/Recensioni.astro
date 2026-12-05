@@ -123,6 +123,23 @@ const tilt = [-2, 1.5, -1, 2];
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+  /* Telefono: titolo centrato e più grande, collegamento centrato sotto */
+  @media (max-width: 760px) {
+    .rev__head {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .rev__title h2 {
+      white-space: normal;
+      font-size: clamp(3.2rem, 17vw, 5rem);
+      line-height: 0.95;
+    }
+    .rev__title .sticker {
+      display: inline-block;
+      margin-top: 0.1em;
+    }
+  }
   @media (max-width: 560px) {
     .rev__list {
       grid-template-columns: 1fr;

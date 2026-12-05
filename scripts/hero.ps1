@@ -9,9 +9,9 @@ $grade = "eq=contrast=1.10:saturation=1.15:gamma=0.97,colorbalance=rm=0.03:bm=-0
 
 # file, inizio, durata, filtro prima della scala ("" = nessuno), centro orizzontale per il taglio verticale (0-1)
 $parts = @(
-  @("VID_20240603_202846.mp4", 26, 3, "", 0.47),    # pole (prima immagine = poster)
-  @("VID_20240626_201614.mp4", 1.0, 1.7, "", 0.58), # acrobatica: salto indietro
+  @("VID_20240626_201614.mp4", 0.4, 2.3, "", 0.58), # acrobatica: rincorsa e salto indietro (prima immagine = poster)
   @("VID_20240626_194213.mp4", 10, 3.5, "", 0.46),  # artistica: parallele
+  @("VID_20240603_202846.mp4", 26, 3, "", 0.47),    # pole
   @("VID_20240626_201345.mp4", 3.2, 2.6, "", 0.30), # artistica: trave
   @("VID_20240626_203403.mp4", 3.2, 3, "", 0.52),   # tricking
   @("VID_20240603_203212.mp4", 17, 3.5, "", 0.40)   # danza aerea: cerchio

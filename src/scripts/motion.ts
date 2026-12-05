@@ -69,18 +69,18 @@ export function init() {
         },
       );
     });
+    // Il titolo delle discipline si rimpicciolisce e sfuma uscendo (su telefono il titolo non è fermo: resta com'è)
+    gsap.fromTo(
+      '.disc__title',
+      { scale: 1.08 },
+      {
+        scale: 0.9,
+        opacity: 0.35,
+        ease: 'none',
+        scrollTrigger: { trigger: '.disc', start: 'top top', end: 'bottom bottom', scrub: true },
+      },
+    );
   });
-  // Il titolo delle discipline si rimpicciolisce e sfuma uscendo
-  gsap.fromTo(
-    '.disc__title',
-    { scale: 1.08 },
-    {
-      scale: 0.9,
-      opacity: 0.35,
-      ease: 'none',
-      scrollTrigger: { trigger: '.disc', start: 'top top', end: 'bottom bottom', scrub: true },
-    },
-  );
 
   /* P6: la finestra sulla palestra si apre a tutto schermo */
   const gym = document.querySelector('[data-gym]');

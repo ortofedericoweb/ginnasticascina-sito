@@ -273,4 +273,32 @@ const tel = site.phone.replace(/\s/g, '');
       grid-template-columns: 1fr;
     }
   }
+  /* Telefono: tutto centrato */
+  @media (max-width: 760px) {
+    .ftr__cta {
+      justify-items: center;
+      text-align: center;
+    }
+    .ftr__grid,
+    .ftr__legal {
+      text-align: center;
+    }
+    .ftr__grid {
+      grid-template-columns: 1fr;
+    }
+    .ftr__links {
+      justify-items: center;
+    }
+    .ftr__orari {
+      max-width: 20rem;
+      margin-inline: auto;
+    }
+    .ftr__social {
+      justify-content: center;
+    }
+    .ftr__legal {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
 </style>

@@ -21,14 +21,16 @@ import { site } from '../data/site';
 <style>
   .dock {
     position: fixed;
-    left: 50%;
+    /* Centrata con i margini automatici: la proprietà translate veniva scartata dal minificatore */
+    left: 0;
+    right: 0;
+    margin-inline: auto;
     bottom: max(1rem, env(safe-area-inset-bottom));
     z-index: 40;
     display: flex;
     gap: 0.5rem;
     align-items: stretch;
     width: min(31rem, calc(100% - 1.5rem));
-    translate: -50% 0;
     transform: translateY(calc(100% + 2rem));
     transition: transform 0.6s var(--ease-expo);
     pointer-events: none;
@@ -38,8 +40,8 @@ import { site } from '../data/site';
     .dock {
       left: auto;
       right: var(--gutter);
+      margin-inline: 0;
       bottom: max(1.25rem, env(safe-area-inset-bottom));
-      translate: none;
     }
   }
   .dock[data-show] {

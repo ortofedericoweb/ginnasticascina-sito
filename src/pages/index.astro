@@ -192,7 +192,9 @@ const faqLd = {
       <div class="cloud__stage">
         <div class="cloud__center wrap">
           <h2 id="cloud-t" class="display h-lg">
-            Gare, allenamenti,<br /><span class="sticker" style="--tilt:2deg">prime volte</span>
+            <span class="cloud__w">Gare<span class="cloud__comma">,</span></span>
+            <span class="cloud__w">allenamenti<span class="cloud__comma">,</span></span><br class="cloud__br" />
+            <span class="sticker" style="--tilt:2deg">prime volte</span>
           </h2>
           <p class="lead">Ogni campione ha iniziato da una capovolta. Anche tu puoi cominciare da lì.</p>
           <a href="#prova" class="btn">
@@ -476,6 +478,13 @@ const faqLd = {
       grid-template-columns: 1fr;
       gap: 2.25rem;
     }
+    .pillars li {
+      align-items: center;
+      text-align: center;
+    }
+    .pillars .link-arrow {
+      margin-top: 0.25rem;
+    }
   }
 
   /* ---------- Discipline (P7) ---------- */
@@ -588,17 +597,33 @@ const faqLd = {
       transform: rotate(0deg) scale(1.02);
     }
   }
+  /* Telefono: niente titolo fermo dietro le card (si sovrapponevano). Titolo in alto, poi le card in due colonne */
   @media (max-width: 760px) {
+    .disc {
+      padding-block: var(--section);
+    }
+    .disc__sticky {
+      position: relative;
+      height: auto;
+      margin-bottom: 3.5rem;
+    }
+    .disc__big {
+      font-size: clamp(3.6rem, 19vw, 6rem);
+    }
+    .disc__brush {
+      font-size: clamp(1.8rem, 8vw, 2.6rem);
+    }
     .disc__cards {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: -60svh;
+      margin-top: 0;
+      gap: 1.75rem 1rem;
     }
     .dcard:nth-child(n) {
       margin-top: 0;
       padding-top: 0;
     }
     .dcard:nth-child(even) {
-      margin-top: 18svh;
+      margin-top: 2.5rem;
     }
     .dcard__txt {
       display: none;
@@ -721,26 +746,49 @@ const faqLd = {
   .p5 { top: 38%; left: 2.5%; --rot: 3deg; width: clamp(6rem, 4rem + 6vw, 11rem); }
   .p6 { top: 40%; right: 2.5%; --rot: -7deg; width: clamp(6rem, 4rem + 6vw, 11rem); }
   .p7 { top: 2%; left: 38%; --rot: 2deg; width: clamp(5.5rem, 4rem + 5vw, 10rem); }
+  /* Telefono: titolo su tre righe senza virgole, foto più vicine al testo */
   @media (max-width: 760px) {
+    .cloud__w {
+      display: block;
+    }
+    .cloud__comma,
+    .cloud__br {
+      display: none;
+    }
+    .cloud__center .sticker {
+      margin-top: 0.08em;
+    }
     .cloud__stage {
       min-height: 0;
-      padding-top: calc(var(--section) + 14rem);
-      padding-bottom: calc(var(--section) + 12rem);
+      padding-top: 13rem;
+      padding-bottom: 12rem;
+    }
+    .cloud__ph {
+      width: 8.25rem;
     }
     .p5,
     .p6 {
       display: none;
     }
-    .p1 { top: 2.5rem; left: 3%; }
-    .p7 { top: 4rem; left: 38%; }
-    .p2 { top: 2rem; right: 3%; }
-    .p3 { bottom: 2rem; left: 5%; }
-    .p4 { bottom: 3rem; right: 5%; }
+    .p1 { top: 2.25rem; left: 5%; }
+    .p7 { top: 3.25rem; left: 37%; width: 6.5rem; }
+    .p2 { top: 1.75rem; right: 5%; width: 8.25rem; }
+    .p3 { bottom: 1.5rem; left: 7%; }
+    .p4 { bottom: 2.25rem; right: 7%; }
   }
 
   @media (max-width: 560px) {
     .hero__ctas .btn {
       width: 100%;
+    }
+  }
+  /* Telefono: i gradini restano bassi e il testo della hero sta sopra di loro, così non coprono il pulsante */
+  @media (max-width: 760px) {
+    .steps {
+      height: 11svh;
+    }
+    .hero__content {
+      padding-bottom: calc(11svh + 1rem);
     }
   }
   @media (max-height: 560px) and (orientation: landscape) {
