@@ -1,4 +1,4 @@
-﻿# Prepara i video del sito a partire dal materiale originale (sola lettura).
+# Prepara i video del sito a partire dal materiale originale (sola lettura).
 # Uso: powershell -File scripts\media.ps1
 $ErrorActionPreference = "Stop"
 $src = "C:\Users\feder\Desktop\ginnasticascina - Materiale"
@@ -45,12 +45,7 @@ foreach ($c in $cuts) {
 # Video largo della palestra (si apre a tutto schermo)
 Encode $files["palestra"] "palestra" "scale=1280:720" 31 47
 
-# Hero: montaggio di quattro spezzoni
-$list = "$tmp\hero.txt"
-"file '$($files['pole'] -replace '\\','/')'`nfile '$($files['artistica'] -replace '\\','/')'`nfile '$($files['tricking'] -replace '\\','/')'`nfile '$($files['aerea'] -replace '\\','/')'" | Set-Content -Encoding ascii $list
-ffmpeg -loglevel error -y -f concat -safe 0 -i $list -c copy "$tmp\hero-full.mp4"
-Encode "$tmp\hero-full.mp4" "hero" "scale=1280:720" 31 47
-Encode "$tmp\hero-full.mp4" "hero-mobile" "crop=608:1080:656:0,scale=540:960" 31 47
+# La hero ha un suo script con piu scene: scripts\hero.ps1
 
 Get-ChildItem $out | Select-Object Name, @{n="KB";e={[math]::Round($_.Length/1KB)}} | Format-Table -AutoSize
 
