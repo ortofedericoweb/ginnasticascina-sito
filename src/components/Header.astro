@@ -88,13 +88,10 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     z-index: 50;
     height: var(--header-h);
     color: var(--paper);
-    transition:
-      transform 0.5s var(--ease-expo),
-      background-color 0.3s ease;
-  }
-  .hdr[data-scrolled] {
-    background: rgb(21 17 13 / 0.92);
+    /* Sempre su fondo nero: leggibile anche sopra il video della hero */
+    background: rgb(21 17 13 / 0.94);
     box-shadow: 0 1px 0 var(--line-dark);
+    transition: transform 0.5s var(--ease-expo);
   }
   .hdr[data-hidden] {
     transform: translateY(-100%);

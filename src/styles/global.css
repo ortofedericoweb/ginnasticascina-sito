@@ -51,6 +51,7 @@
   --orange: #fe7e03;
   --orange-hot: #ff9a2e;
   --orange-deep: #a84a00; /* arancio per testo piccolo su carta: contrasto 5:1 */
+  --orange-text: #dd6200; /* arancio per titoli grandi su carta: contrasto 3,1:1 */
   --muted-dark: #bbb0a2; /* testo secondario su nero: 8.7:1 */
   --muted-light: #5b5248; /* testo secondario su carta: 6.6:1 */
   --line-dark: rgb(243 237 227 / 0.14);
@@ -251,6 +252,8 @@ html.lenis body {
   --muted: var(--muted-dark);
   --line: var(--line-dark);
   --accent-text: var(--orange);
+  --eyebrow: var(--orange);
+  --eyebrow-mark: var(--orange);
 }
 .theme-paper {
   background: var(--paper);
@@ -258,6 +261,8 @@ html.lenis body {
   --muted: var(--muted-light);
   --line: var(--line-light);
   --accent-text: var(--orange-deep);
+  --eyebrow: var(--ink);
+  --eyebrow-mark: var(--orange);
 }
 .theme-orange {
   background: var(--orange);
@@ -265,6 +270,8 @@ html.lenis body {
   --muted: #3a2410;
   --line: rgb(21 17 13 / 0.22);
   --accent-text: var(--ink);
+  --eyebrow: var(--ink);
+  --eyebrow-mark: var(--ink);
 }
 
 /* --------------------------------------------------------------------------
@@ -302,13 +309,13 @@ html.lenis body {
   font-size: var(--t-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-text, var(--orange));
+  color: var(--eyebrow, var(--accent-text, var(--orange)));
 }
 .eyebrow::before {
   content: '';
   width: 0.55em;
   height: 0.55em;
-  background: currentColor;
+  background: var(--eyebrow-mark, currentColor);
   border-radius: 1px;
   transform: rotate(45deg);
 }

@@ -18,6 +18,7 @@ const { corso, id = 'modulo-prova' } = Astro.props;
     </div>
     <div class="cf__field">
       <label for={`${id}-tel`}>Telefono <span aria-hidden="true">*</span></label>
+      <div class="cf__ctl">
       <input
         id={`${id}-tel`}
         name="telefono"
@@ -31,10 +32,11 @@ const { corso, id = 'modulo-prova' } = Astro.props;
         aria-describedby={`${id}-tel-h`}
       />
       <small id={`${id}-tel-h`}>Ti richiamiamo qui per fissare la prova.</small>
+      </div>
     </div>
     <div class="cf__field">
       <label for={`${id}-email`}>Email <span class="cf__opt">(facoltativa)</span></label>
-      <input id={`${id}-email`} name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" maxlength="120" />
+      <div class="cf__ctl"><input id={`${id}-email`} name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" maxlength="120" /></div>
     </div>
     <div class="cf__field cf__field--full">
       <label for={`${id}-corso`}>Che corso vuoi provare? <span aria-hidden="true">*</span></label>
@@ -60,11 +62,11 @@ const { corso, id = 'modulo-prova' } = Astro.props;
     </fieldset>
     <div class="cf__field">
       <label for={`${id}-eta`}>Età di chi fa la prova <span class="cf__opt">(facoltativa)</span></label>
-      <input id={`${id}-eta`} name="eta" type="text" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{1,3}" />
+      <div class="cf__ctl"><input id={`${id}-eta`} name="eta" type="text" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{1,3}" /></div>
     </div>
     <div class="cf__field">
       <label for={`${id}-quando`}>Quando preferisci che ti chiamiamo? <span class="cf__opt">(facoltativo)</span></label>
-      <div class="cf__select">
+      <div class="cf__ctl cf__select">
         <select id={`${id}-quando`} name="quando">
           <option value="Indifferente">Indifferente</option>
           <option value="Mattina">Mattina</option>
@@ -134,7 +136,7 @@ const { corso, id = 'modulo-prova' } = Astro.props;
         err = document.createElement('span');
         err.className = 'cf__err';
         err.id = el.id + '-err';
-        field.append(err);
+        (field.querySelector('.cf__ctl') ?? field).append(err);
       }
       err.textContent = el.type === 'checkbox' ? 'Serve il consenso per poterti ricontattare.' : msgs[key];
       el.setAttribute('aria-invalid', 'true');
@@ -204,6 +206,21 @@ const { corso, id = 'modulo-prova' } = Astro.props;
   }
   .cf__field--full {
     grid-column: 1 / -1;
+  }
+  /* Campi affiancati: etichette e caselle su righe condivise (subgrid), cosi una
+     etichetta su due righe non sposta in basso solo la sua casella */
+  .cf__field:not(.cf__field--full) {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0.4rem;
+  }
+  .cf__field:not(.cf__field--full) > label {
+    align-self: end;
+  }
+  .cf__ctl {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
   }
   .cf label,
   .cf legend {

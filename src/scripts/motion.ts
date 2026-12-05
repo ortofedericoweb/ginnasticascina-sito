@@ -27,8 +27,15 @@ export function init() {
     const tl = gsap.timeline({
       scrollTrigger: { trigger: '.rise', start: 'top bottom', end: 'top top', scrub: true },
     });
-    tl.to('[data-hero-media]', { scale: 1.12, ease: 'none' }, 0)
-      .to('.hero__content', { yPercent: -18, opacity: 0.2, ease: 'none' }, 0);
+    tl.to('[data-hero-media]', { scale: 1.12, ease: 'none', duration: 1 }, 0)
+      .to('.hero__content', { yPercent: -18, opacity: 0.2, ease: 'none', duration: 1 }, 0)
+      // Bordo a gradini: le colonne crescono nella prima metà, la centrale più alta
+      .fromTo(
+        '[data-steps] i',
+        { scaleY: 0 },
+        { scaleY: (i: number) => [0.42, 0.66, 1, 0.66, 0.42][i] ?? 0.5, ease: 'power1.out', duration: 0.55 },
+        0,
+      );
   }
 
   /* P5: le parole si stirano entrando nello schermo */

@@ -9,8 +9,13 @@ const tilt = [-2, 1.5, -1, 2];
 <section class="rev theme-orange section" aria-labelledby="rev-t">
   <div class="wrap">
     <div class="rev__head">
-      <p class="eyebrow">Recensioni su Google</p>
-      <h2 id="rev-t" class="display h-lg">Lo dicono<br /><span class="sticker" style="--tilt:2deg">loro</span></h2>
+      <div class="rev__title">
+        <p class="eyebrow">Recensioni su Google</p>
+        <h2 id="rev-t" class="display h-lg">Lo dicono <span class="sticker" style="--tilt:2deg">loro</span></h2>
+      </div>
+      <a class="link-arrow rev__all" href={recensioniUrl} target="_blank" rel="noopener">
+        Leggi tutte le recensioni su Google <Icon name="arrow" />
+      </a>
     </div>
     <ul role="list" class="rev__list">
       {
@@ -32,9 +37,6 @@ const tilt = [-2, 1.5, -1, 2];
         ))
       }
     </ul>
-    <a class="link-arrow rev__all" href={recensioniUrl} target="_blank" rel="noopener">
-      Leggi tutte le recensioni su Google <Icon name="arrow" />
-    </a>
   </div>
 </section>
 
@@ -42,10 +44,21 @@ const tilt = [-2, 1.5, -1, 2];
   .rev {
     overflow: hidden;
   }
+  /* Titolo su una riga, collegamento a destra: niente vuoto accanto al titolo */
   .rev__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+  .rev__title {
     display: grid;
     gap: 1.25rem;
-    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+  .rev__title h2 {
+    white-space: nowrap;
   }
   .rev__list {
     display: grid;
@@ -94,8 +107,8 @@ const tilt = [-2, 1.5, -1, 2];
     opacity: 0.75;
   }
   .rev__all {
-    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
     color: var(--ink);
+    padding-bottom: 0.4rem;
   }
   @media (max-width: 1000px) {
     .rev__list {

@@ -2,7 +2,6 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Marquee from '../components/Marquee.astro';
 import LazyVideo from '../components/LazyVideo.astro';
 import Faq from '../components/Faq.astro';
 import Recensioni from '../components/Recensioni.astro';
@@ -76,14 +75,13 @@ const faqLd = {
       <h1 id="hero-t" class="hero__h1">
         <span class="eyebrow hero__kicker">Ginnastica, acrobatica e pole dance a Cascina (Pisa)</span>
         <span class="display hero__title" data-hero-title>
-          <span class="hero__line"><span>Il primo</span></span>
-          <span class="hero__line"><span>salto è</span></span>
-          <span class="hero__line"><span class="hero__accent">gratis.</span></span>
+          <span class="hero__line"><span>Sfida la</span></span>
+          <span class="hero__line"><span class="hero__accent">gravità.</span></span>
         </span>
       </h1>
       <div class="hero__bottom">
         <p class="hero__sub">
-          Sei discipline, allenatori che ti seguono dal primo giorno. Prenota una lezione di prova: ti richiamiamo noi.
+          Sei discipline, allenatori che ti seguono dal primo giorno. Prenota una lezione di prova gratuita: ti richiamiamo noi.
         </p>
         <div class="hero__ctas">
           <a href="#prova" class="btn btn--lg">
@@ -98,12 +96,9 @@ const faqLd = {
     </div>
   </section>
 
-  <!-- Pannello che sale (B3) con fasce incrociate (P1) e testo che si stira (P5) -->
+  <!-- Pannello che sale (B3): il bordo a gradini cresce sopra la hero, poi testo che si stira (P5) -->
   <div class="rise">
-    <div class="bands" aria-hidden="true">
-      <Marquee items={corsi.map((c) => c.nome)} variant="orange" tilt={-3} duration={34} />
-      <Marquee items={['Dal 1992', 'Cascina', 'Pisa', 'Prima lezione gratis']} variant="paper" tilt={2.5} reverse duration={30} class="bands__second" />
-    </div>
+    <div class="steps" aria-hidden="true" data-steps><i></i><i></i><i></i><i></i><i></i></div>
 
     <section class="manifesto theme-paper" aria-labelledby="man-t">
       <div class="wrap">
@@ -114,24 +109,35 @@ const faqLd = {
           <span class="sw">girare</span>
           <span class="sw"><span class="sw__e">e</span> volare.</span>
         </h2>
-        <div class="manifesto__grid">
-          <p class="lead manifesto__lead" data-reveal>
-            Da oltre trent’anni la Ginnasticascina è la palestra di chi vuole muoversi in modo diverso: ginnastica
-            artistica, acrobatica, pole dance, danza aerea, tricking e calisthenics, per persone di tutte le età, in
-            un ambiente dove nessuno viene lasciato indietro.
+
+        <div class="manifesto__body">
+          <p class="manifesto__lead" data-reveal>
+            Da oltre trent’anni{' '}
+            <span class="chip" style="--cr:-4deg"><Image src={foto('ginnastica-artistica-trave-bambine')} alt="" widths={[120, 240]} sizes="7rem" format="webp" quality={65} loading="lazy" /></span>{' '}
+            la Ginnasticascina è la palestra di chi vuole muoversi in modo diverso.{' '}
+            <span class="manifesto__soft">
+              Sei discipline{' '}
+              <span class="chip" style="--cr:3deg"><Image src={foto('pole-dance-gara')} alt="" widths={[120, 240]} sizes="7rem" format="webp" quality={65} loading="lazy" /></span>{' '}
+              per tutte le età, in un ambiente dove nessuno resta indietro.
+            </span>
           </p>
+
           <ul role="list" class="pillars">
             <li data-reveal style="--d:.05s">
+              <span class="pillars__tag">Per chi inizia</span>
               <h3>Si parte da zero</h3>
               <p>Non serve esperienza. Ogni corso ha un percorso per chi inizia, con progressioni sicure.</p>
             </li>
             <li data-reveal style="--d:.12s">
+              <span class="pillars__tag">Lo staff</span>
               <h3>Ti segue un allenatore</h3>
               <p>Gruppi seguiti da vicino, guidati da {site.coach} e dal suo staff.</p>
             </li>
             <li data-reveal style="--d:.19s">
+              <span class="pillars__tag">La prova</span>
               <h3>La prima lezione è gratis</h3>
               <p>Provi, conosci il gruppo, poi decidi. Senza impegno.</p>
+              <a href="#prova" class="link-arrow">Prenota la prova <Icon name="arrow" /></a>
             </li>
           </ul>
         </div>
@@ -287,7 +293,8 @@ const faqLd = {
   }
   .hero__title {
     display: block;
-    font-size: clamp(4rem, 2rem + 12vw, 13.5rem);
+    /* Limitato anche dall'altezza: titolo, testo e pulsante stanno sempre nella prima schermata */
+    font-size: min(clamp(3.6rem, 2rem + 12vw, 15rem), calc((100svh - 22rem) / 1.7));
     line-height: 0.82;
   }
   .hero__line {
@@ -309,9 +316,6 @@ const faqLd = {
     }
     .hero__line:nth-child(2) > span {
       animation-delay: 0.08s;
-    }
-    .hero__line:nth-child(3) > span {
-      animation-delay: 0.16s;
     }
     .hero__bottom {
       animation: fade 1s var(--ease-enter) 0.35s both;
@@ -361,27 +365,31 @@ const faqLd = {
     position: relative;
     z-index: 2;
   }
-  .bands {
-    position: relative;
-    z-index: 3;
-    height: clamp(5rem, 3rem + 6vw, 9rem);
-    margin-bottom: calc(clamp(5rem, 3rem + 6vw, 9rem) * -0.5);
-    display: grid;
-    align-content: center;
+  /* Bordo a gradini: cinque colonne color carta che crescono con lo scorrimento (motion.ts).
+     Senza movimento restano a zero e il pannello sale con il bordo dritto. */
+  .steps {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: min(40svh, 24rem);
+    display: flex;
+    align-items: flex-end;
     pointer-events: none;
   }
-  .bands > :global(*) {
-    grid-area: 1 / 1;
-  }
-  .bands :global(.mq) {
-    box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  .steps i {
+    flex: 1;
+    height: 100%;
+    margin-inline: -0.5px;
+    background: var(--paper);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
   }
 
   /* ---------- Manifesto ---------- */
   .manifesto {
-    padding-top: calc(var(--section) + 2rem);
+    padding-top: var(--section);
     padding-bottom: var(--section);
-    border-radius: var(--radius) var(--radius) 0 0;
   }
   .manifesto__h {
     margin-top: 1.5rem;
@@ -405,49 +413,99 @@ const faqLd = {
   .sw:nth-child(4) {
     padding-left: 0.2em;
   }
-  .sw__e {
-    color: var(--orange-deep);
-  }
   .sw:last-child {
-    color: var(--orange-deep);
+    color: var(--orange-text);
   }
-  .sw:last-child .sw__e {
+  .sw__e {
     color: var(--ink);
   }
-  .manifesto__grid {
+
+  /* Testo d'apertura grande, con foto dentro la frase, e tre punti in colonna */
+  .manifesto__body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    gap: clamp(2rem, 1rem + 5vw, 7rem);
-    margin-top: clamp(3rem, 2rem + 4vw, 6rem);
-    align-items: start;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(3rem, 2rem + 4vw, 6.5rem) var(--gutter);
+    margin-top: clamp(3.5rem, 2rem + 6vw, 8rem);
   }
   .manifesto__lead {
-    max-width: 40ch;
-    color: var(--ink);
+    grid-column: 3 / -1;
+    font-family: var(--f-display);
+    font-stretch: 100%;
+    font-weight: 600;
+    font-size: clamp(1.55rem, 1rem + 2.3vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  .manifesto__soft {
+    color: var(--muted);
+  }
+  .chip {
+    display: inline-block;
+    width: 1.9em;
+    height: 0.95em;
+    vertical-align: -0.08em;
+    margin-inline: 0.06em;
+    border-radius: 999px;
+    overflow: hidden;
+    transform: rotate(var(--cr, 0deg));
+    background: var(--paper-2);
+    box-shadow: 0 6px 16px -8px rgb(21 17 13 / 0.5);
+  }
+  .chip :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .pillars {
+    grid-column: 1 / -1;
     display: grid;
-    gap: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
   }
   .pillars li {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 1rem 2rem;
-    padding-block: 1.4rem;
-    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
   }
-  .pillars li:last-child {
-    border-bottom: 1px solid var(--line);
+  .pillars__tag {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3em 0.75em;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--ink);
   }
   .pillars h3 {
     font-family: var(--f-display);
-    font-stretch: 115%;
-    font-weight: 700;
-    font-size: var(--t-lg);
-    line-height: 1.15;
+    font-stretch: 62%;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.9rem);
+    line-height: 0.92;
   }
   .pillars p {
     color: var(--muted);
+    max-width: 34ch;
+  }
+  .pillars .link-arrow {
+    margin-top: auto;
+  }
+  @media (max-width: 1000px) {
+    .manifesto__lead {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 760px) {
+    .pillars {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
   }
 
   /* ---------- Discipline (P7) ---------- */
@@ -493,7 +551,8 @@ const faqLd = {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1rem, 0.5rem + 3vw, 5rem);
-    padding-bottom: 0;
+    /* Il reset delle liste azzera il padding di .wrap: lo rimetto */
+    padding: 0 var(--gutter);
   }
   /* Colonne sfalsate: la centrale scende di più */
   .dcard:nth-child(3n + 2) {
@@ -505,22 +564,25 @@ const faqLd = {
   .dcard:nth-child(n + 4) {
     padding-top: 8svh;
   }
+  /* Video sopra, pannello pieno sotto: il testo non si sovrappone più al titolo gigante */
   .dcard__link {
     display: block;
     text-decoration: none;
     color: var(--paper);
+    border-radius: var(--radius);
+    background: var(--ink-3);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
     transform: rotate(var(--r));
     transition: transform 0.6s var(--ease-expo);
   }
   :global(.dcard__media) {
     aspect-ratio: 4 / 5;
-    border-radius: var(--radius);
-    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.7);
+    border-radius: var(--radius) var(--radius) 0 0;
   }
   .dcard__body {
     display: grid;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: 0.75rem;
+    padding: 0 clamp(1rem, 0.6rem + 1vw, 1.5rem) clamp(1.1rem, 0.8rem + 1vw, 1.6rem);
   }
   .dcard__name {
     justify-self: start;
@@ -534,13 +596,13 @@ const faqLd = {
     color: var(--ink);
     padding: 0.1em 0.25em 0.02em;
     border-radius: 0.12em;
-    transform: rotate(calc(var(--r) * -1.4)) translateY(-1.4em);
-    margin-bottom: -1.2em;
-    margin-left: 0.6rem;
+    transform: rotate(calc(var(--r) * -1.4)) translateY(-0.55em);
+    margin-bottom: -0.3em;
   }
   .dcard__txt {
-    color: var(--muted-dark);
-    font-size: var(--t-sm);
+    color: #e9e1d5; /* su --ink-3: 12:1 */
+    font-size: var(--t-base);
+    line-height: 1.45;
     max-width: 34ch;
   }
   .dcard__go {
@@ -687,16 +749,7 @@ const faqLd = {
     .p4 { bottom: 3rem; right: 5%; }
   }
 
-  @media (max-width: 900px) {
-    .manifesto__grid {
-      grid-template-columns: 1fr;
-    }
-  }
   @media (max-width: 560px) {
-    .pillars li {
-      grid-template-columns: 1fr;
-      gap: 0.4rem;
-    }
     .hero__ctas .btn {
       width: 100%;
     }
