@@ -1,23 +1,86 @@
 ---
+// Testata sospesa (rif. terminal-industries.com): barra arrotondata scura e sfocata,
+// tendina "Corsi" con anteprima del corso, pannello laterale su telefono e tablet.
+import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { nav, site, corsi } from '../data/site';
+import { poster } from '../data/media';
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const tel = `tel:${site.phone.replace(/\s/g, '')}`;
+const altri = nav.filter((n) => n.href !== '/corsi/');
 ---
 
 <header class="hdr" data-hdr>
-  <div class="hdr__in">
+  <div class="hdr__bar">
     <a href="/" class="hdr__logo" aria-label="Ginnasticascina, torna alla home">
       <Logo />
     </a>
 
     <nav class="hdr__nav" aria-label="Principale">
       <ul role="list">
+        <li class="hdr__drop-item" data-drop>
+          <button
+            class="hdr__link"
+            aria-expanded="false"
+            aria-controls="tendina-corsi"
+            data-drop-btn
+            data-current={isActive('/corsi/') ? '' : undefined}
+          >
+            Corsi <Icon name="chevron-down" class="hdr__chev" />
+          </button>
+          <div class="hdr__drop" id="tendina-corsi" data-drop-panel>
+            <ul role="list" class="drop__list">
+              {
+                corsi.map((c, i) => (
+                  <li>
+                    <a href={`/corsi/${c.slug}/`} data-i={i} class:list={[{ 'is-on': i === 0 }]}>
+                      {c.nome}
+                      <Icon name="chevron-right" />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="drop__side">
+              {
+                corsi.map((c, i) => (
+                  <a href={`/corsi/${c.slug}/`} class="drop__card" data-card={i} hidden={i !== 0} tabindex="-1">
+                    <Image
+                      src={poster(`disc-${c.video}`)}
+                      alt=""
+                      widths={[320, 480]}
+                      sizes="15rem"
+                      format="webp"
+                      quality={65}
+                      loading="lazy"
+                    />
+                    <span class="drop__txt">
+                      <span class="drop__name">{c.nome}</span>
+                      <span class="drop__breve">{c.breve}</span>
+                      <span class="drop__go">
+                        Scopri il corso <Icon name="arrow" />
+                      </span>
+                    </span>
+                  </a>
+                ))
+              }
+              <div class="drop__foot">
+                <a href="/corsi/" class="drop__all">
+                  Tutti i corsi <Icon name="arrow" />
+                </a>
+                <a href="/contatti/#prova" class="drop__all drop__all--prova">
+                  Prenota una lezione di prova <Icon name="arrow" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
         {
-          nav.map((n) => (
+          altri.map((n) => (
             <li>
-              <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
+              <a href={n.href} class="hdr__link" aria-current={isActive(n.href) ? 'page' : undefined}>
                 {n.label}
               </a>
             </li>
@@ -27,217 +90,505 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     </nav>
 
     <div class="hdr__actions">
-      <a class="hdr__tel" href={`tel:${site.phone.replace(/\s/g, '')}`} aria-label={`Chiama ${site.phoneDisplay}`}>
-        <Icon name="phone" />
-        <span>{site.phoneDisplay}</span>
+      <a href="/contatti/#prova" class="hdr__btn hdr__btn--orange">
+        <span>Prova</span> <span>gratis</span>
       </a>
-      <a href="/contatti/#prova" class="btn hdr__cta">
-        Prova gratis
-        <span class="btn__arrow"><Icon name="arrow" /></span>
+      <a href={tel} class="hdr__btn hdr__btn--paper hdr__btn--tel">
+        <span>Chiama</span> <span>{site.phoneDisplay}</span>
       </a>
       <button class="hdr__burger" popovertarget="menu" aria-label="Apri il menu">
-        <Icon name="menu" size="1.5rem" />
+        <span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
-<div id="menu" popover class="menu theme-ink">
+<!-- Pannello laterale (popover nativo: funziona anche senza JS) -->
+<div id="menu" popover class="menu">
   <div class="menu__top">
-    <Logo />
+    <a href="/" class="menu__logo" aria-label="Ginnasticascina, torna alla home"><Logo /></a>
     <button popovertarget="menu" popovertargetaction="hide" class="menu__close" aria-label="Chiudi il menu">
-      <Icon name="close" size="1.5rem" />
+      <Icon name="close" size="1.4rem" />
     </button>
   </div>
-  <nav aria-label="Menu mobile">
+  <nav aria-label="Menu mobile" class="menu__nav">
     <ul role="list" class="menu__main">
-      <li><a href="/">Home</a></li>
+      <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home <Icon name="chevron-right" /></a></li>
+      <li>
+        <details class="menu__sub" open={isActive('/corsi/') || undefined}>
+          <summary>Corsi <Icon name="chevron-down" /></summary>
+          <ul role="list">
+            <li><a href="/corsi/">Tutti i corsi</a></li>
+            {
+              corsi.map((c) => (
+                <li>
+                  <a href={`/corsi/${c.slug}/`} aria-current={isActive(`/corsi/${c.slug}/`) ? 'page' : undefined}>
+                    {c.nome}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+      </li>
       {
-        nav.map((n) => (
+        altri.map((n) => (
           <li>
             <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
-              {n.label}
+              {n.label} <Icon name="chevron-right" />
             </a>
-          </li>
-        ))
-      }
-    </ul>
-    <ul role="list" class="menu__corsi">
-      {
-        corsi.map((c) => (
-          <li>
-            <a href={`/corsi/${c.slug}/`}>{c.nome}</a>
           </li>
         ))
       }
     </ul>
   </nav>
   <div class="menu__foot">
-    <a href="/contatti/#prova" class="btn btn--lg">
-      Prenota la prova gratuita
-      <span class="btn__arrow"><Icon name="arrow" /></span>
-    </a>
-    <a class="menu__tel" href={`tel:${site.phone.replace(/\s/g, '')}`}><Icon name="phone" /> {site.phoneDisplay}</a>
+    <a href="/contatti/#prova" class="menu__btn menu__btn--orange">Prenota la prova gratuita</a>
+    <a href={tel} class="menu__btn menu__btn--line"><Icon name="phone" /> Chiama {site.phoneDisplay}</a>
   </div>
 </div>
 
+<script>
+  // Tendina "Corsi": si apre al passaggio del mouse (CSS) e con clic o tastiera (qui).
+  const item = document.querySelector<HTMLElement>('[data-drop]');
+  const btn = item?.querySelector<HTMLButtonElement>('[data-drop-btn]');
+  const panel = item?.querySelector<HTMLElement>('[data-drop-panel]');
+  if (item && btn && panel) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      panel.toggleAttribute('data-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      item.addEventListener('mouseenter', () => btn.setAttribute('aria-expanded', 'true'));
+      item.addEventListener('mouseleave', () => set(false));
+    }
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node)) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.hasAttribute('data-open')) {
+        set(false);
+        btn.focus();
+      }
+    });
+    // Anteprima: mostra il corso sotto il puntatore o con il focus
+    const links = panel.querySelectorAll<HTMLAnchorElement>('.drop__list a');
+    const cards = panel.querySelectorAll<HTMLElement>('[data-card]');
+    const show = (i: string) => {
+      links.forEach((l) => l.classList.toggle('is-on', l.dataset.i === i));
+      cards.forEach((c) => (c.hidden = c.dataset.card !== i));
+    };
+    links.forEach((l) => {
+      l.addEventListener('mouseenter', () => show(l.dataset.i!));
+      l.addEventListener('focus', () => show(l.dataset.i!));
+    });
+  }
+</script>
+
 <style>
+  /* ---------- Barra sospesa ---------- */
   .hdr {
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
-    height: var(--header-h);
+    padding: 0.75rem var(--gutter) 0;
     color: var(--paper);
-    /* Sempre su fondo nero: leggibile anche sopra il video della hero */
-    background: rgb(21 17 13 / 0.94);
-    box-shadow: 0 1px 0 var(--line-dark);
+    pointer-events: none;
     transition: transform 0.5s var(--ease-expo);
   }
   .hdr[data-hidden] {
-    transform: translateY(-100%);
+    transform: translateY(-120%);
   }
-  .hdr__in {
-    height: 100%;
-    max-width: var(--max);
+  .hdr__bar {
+    position: relative;
+    pointer-events: auto;
+    max-width: 68rem;
+    height: 3.75rem;
     margin-inline: auto;
-    padding-inline: var(--gutter);
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.5rem;
+    padding: 0 0.45rem 0 1.1rem;
+    border-radius: 0.85rem;
+    background: rgb(21 17 13 / 0.86);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    backdrop-filter: blur(16px) saturate(1.3);
+    box-shadow:
+      inset 0 0 0 1px rgb(243 237 227 / 0.08),
+      0 12px 30px -12px rgb(0 0 0 / 0.5);
   }
   .hdr__logo {
     text-decoration: none;
-    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem);
+    font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.08rem);
     margin-right: auto;
   }
-  .hdr__nav ul {
+  .hdr__nav > ul {
     display: flex;
-    gap: clamp(1rem, 0.5rem + 1.5vw, 2.25rem);
+    align-items: center;
+    gap: clamp(0.25rem, 0.1rem + 0.7vw, 1rem);
   }
-  .hdr__nav a {
+  .hdr__link {
     position: relative;
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    padding: 0.6rem 0.55rem;
     font-weight: 600;
     font-size: var(--t-sm);
-    padding-block: 0.5rem;
+    color: var(--paper);
+    text-decoration: none;
+    transition: color 0.2s ease;
   }
-  .hdr__nav a::after {
+  /* Puntino arancio sotto la voce attiva o sotto il puntatore */
+  .hdr__link::after {
     content: '';
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.1rem;
-    height: 2px;
+    left: 50%;
+    bottom: 0.15rem;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 1px;
     background: var(--orange);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.4s var(--ease-expo);
+    transform: scale(0);
+    transition: transform 0.25s var(--ease-expo);
   }
-  .hdr__nav a[aria-current]::after {
+  .hdr__link[aria-current],
+  .hdr__link[data-current],
+  .hdr__link[aria-expanded='true'] {
+    color: var(--orange);
+  }
+  .hdr__link[aria-current]::after,
+  .hdr__link[data-current]::after,
+  .hdr__link[aria-expanded='true']::after {
     transform: none;
   }
   @media (hover: hover) and (pointer: fine) {
-    .hdr__nav a:hover::after {
+    .hdr__link:hover {
+      color: var(--orange);
+    }
+    .hdr__link:hover::after {
       transform: none;
-      transform-origin: left;
     }
   }
+  .hdr__chev {
+    transition: rotate 0.3s var(--ease-expo);
+  }
+  .hdr__link[aria-expanded='true'] .hdr__chev {
+    rotate: 180deg;
+  }
+
+  /* Pulsanti compatti su due righe */
   .hdr__actions {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0.4rem;
   }
-  .hdr__tel {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    font-weight: 600;
-    font-size: var(--t-sm);
+  .hdr__btn {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    min-height: 2.9rem;
+    padding: 0 1rem;
+    border-radius: 0.55rem;
+    font-family: var(--f-display);
+    font-stretch: 125%;
+    font-weight: 700;
+    font-size: 0.66rem;
+    line-height: 1.25;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s var(--ease-enter);
   }
-  .hdr__tel :global(svg) {
-    color: var(--orange);
+  .hdr__btn--orange {
+    background: var(--orange);
+    color: var(--ink);
   }
-  .hdr__cta {
-    min-height: 2.75rem;
-    font-size: 0.8125rem;
-    padding-block: 0.6em;
+  .hdr__btn--paper {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hdr__btn--orange:hover {
+      background: var(--orange-hot);
+    }
+    .hdr__btn--paper:hover {
+      background: #fff;
+    }
+  }
+  .hdr__btn:active {
+    transform: scale(0.97);
   }
   .hdr__burger {
     display: none;
     width: 2.9rem;
     height: 2.9rem;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--paper);
-    color: var(--ink);
+    place-content: center;
+    gap: 6px;
+    border-radius: 0.55rem;
+    color: var(--paper);
   }
+  .hdr__burger span {
+    display: block;
+    width: 1.4rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  /* ---------- Tendina Corsi ---------- */
+  .hdr__drop {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    display: none;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+    padding: 1rem;
+    border-radius: 0.85rem;
+    background: rgb(34 27 20 / 0.95);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    backdrop-filter: blur(16px) saturate(1.3);
+    box-shadow:
+      inset 0 0 0 1px rgb(243 237 227 / 0.08),
+      0 30px 60px -20px rgb(0 0 0 / 0.6);
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition:
+      opacity 0.18s ease,
+      translate 0.35s var(--ease-expo),
+      display 0.35s allow-discrete;
+  }
+  /* Ponte invisibile tra barra e tendina: il puntatore non la chiude passando */
+  .hdr__drop::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 0.6rem;
+  }
+  .hdr__drop[data-open],
+  .hdr__drop-item:focus-within .hdr__drop {
+    display: grid;
+    opacity: 1;
+    translate: 0 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hdr__drop-item:hover .hdr__drop {
+      display: grid;
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @starting-style {
+    .hdr__drop[data-open],
+    .hdr__drop-item:focus-within .hdr__drop,
+    .hdr__drop-item:hover .hdr__drop {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+  .drop__list {
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+  }
+  .drop__list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 0.55rem;
+    font-family: var(--f-display);
+    font-stretch: 100%;
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.15;
+    color: rgb(243 237 227 / 0.72);
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .drop__list a :global(svg) {
+    opacity: 0.5;
+    transition: translate 0.25s var(--ease-expo);
+  }
+  .drop__list a.is-on {
+    background: rgb(243 237 227 / 0.07);
+    color: var(--paper);
+  }
+  .drop__list a.is-on :global(svg) {
+    opacity: 1;
+    color: var(--orange);
+    translate: 3px 0;
+  }
+  .drop__side {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .drop__card {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    text-decoration: none;
+    color: var(--paper);
+  }
+  .drop__card[hidden] {
+    display: none;
+  }
+  .drop__card :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 0.6rem;
+    background: var(--ink-3);
+  }
+  .drop__txt {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 0.3rem;
+  }
+  .drop__name {
+    font-family: var(--f-display);
+    font-stretch: 62%;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 2rem;
+    line-height: 0.9;
+    color: var(--orange);
+  }
+  .drop__breve {
+    color: var(--muted-dark);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+  }
+  .drop__go,
+  .drop__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-weight: 700;
+    font-size: var(--t-sm);
+    color: var(--orange);
+    text-decoration: none;
+  }
+  .drop__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line-dark);
+  }
+  .drop__all {
+    color: var(--paper);
+  }
+  .drop__all--prova {
+    color: var(--orange);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .drop__all:hover,
+    .drop__card:hover .drop__go {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  /* ---------- Telefono e tablet: logo + pulsante + menu ---------- */
   @media (max-width: 1080px) {
     .hdr__nav,
-    .hdr__tel span {
+    .hdr__btn--tel {
       display: none;
-    }
-    .hdr__tel {
-      display: grid;
-      place-items: center;
-      width: 2.9rem;
-      height: 2.9rem;
-      border-radius: 50%;
-      box-shadow: inset 0 0 0 1.5px var(--line-dark);
     }
     .hdr__burger {
       display: grid;
     }
-    .hdr__actions {
-      gap: 0.6rem;
-    }
   }
   @media (max-width: 560px) {
-    .hdr__cta {
+    .hdr {
+      padding-top: 0.6rem;
+    }
+    .hdr__bar {
+      height: 3.5rem;
+      padding-left: 0.95rem;
+    }
+    .hdr__btn--orange {
       display: none;
     }
   }
 
-  /* Menu a tutto schermo (popover nativo: funziona anche senza JS) */
+  /* ---------- Pannello laterale ---------- */
   .menu {
     position: fixed;
-    inset: 0;
-    width: 100%;
+    inset: 0 0 0 auto;
+    width: min(25rem, 88vw);
     height: 100dvh;
     max-width: none;
     max-height: none;
     margin: 0;
     border: 0;
-    padding: 0 var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+    padding: 0;
     display: none;
     flex-direction: column;
     overflow-y: auto;
     overscroll-behavior: contain;
-    opacity: 0;
-    transform: translateY(-2%);
+    color: var(--paper);
+    background: rgb(21 17 13 / 0.9);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: inset 1px 0 0 rgb(243 237 227 / 0.08);
+    transform: translateX(100%);
     transition:
-      opacity 0.25s var(--ease-enter),
-      transform 0.4s var(--ease-expo),
-      display 0.4s allow-discrete,
-      overlay 0.4s allow-discrete;
+      transform 0.45s var(--ease-expo),
+      display 0.45s allow-discrete,
+      overlay 0.45s allow-discrete;
   }
   .menu:popover-open {
     display: flex;
-    opacity: 1;
     transform: none;
   }
   @starting-style {
     .menu:popover-open {
-      opacity: 0;
-      transform: translateY(-2%);
+      transform: translateX(100%);
+    }
+  }
+  .menu::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background-color 0.35s ease,
+      display 0.45s allow-discrete,
+      overlay 0.45s allow-discrete;
+  }
+  .menu:popover-open::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  @starting-style {
+    .menu:popover-open::backdrop {
+      background: rgb(0 0 0 / 0);
     }
   }
   .menu__top {
-    height: var(--header-h);
+    flex: none;
+    height: 4.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0 1rem 0 1.4rem;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .menu__logo {
+    text-decoration: none;
     font-size: 1rem;
   }
   .menu__close {
@@ -245,58 +596,95 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     height: 2.9rem;
     display: grid;
     place-items: center;
-    border-radius: 50%;
-    background: var(--orange);
-    color: var(--ink);
+    border-radius: 0.55rem;
+    color: var(--paper);
   }
-  .menu__main {
-    margin-top: 2rem;
+  .menu__nav {
+    padding: 1.25rem 1.4rem;
   }
-  .menu__main a {
-    display: block;
+  .menu__main > li > a,
+  .menu__sub summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
     font-family: var(--f-display);
-    font-stretch: 62%;
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: clamp(3rem, 15vw, 5.5rem);
-    line-height: 0.95;
+    font-stretch: 100%;
+    font-weight: 600;
+    font-size: 1.35rem;
     text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+  }
+  .menu__sub summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu__main :global(svg) {
+    opacity: 0.6;
+  }
+  .menu__sub summary :global(svg) {
+    transition: rotate 0.3s var(--ease-expo);
+  }
+  .menu__sub[open] summary :global(svg) {
+    rotate: 180deg;
   }
   .menu__main a[aria-current] {
     color: var(--orange);
   }
-  .menu__corsi {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2rem;
+  .menu__sub ul {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0 0 0.75rem 0.9rem;
+    border-left: 2px solid var(--orange);
+    margin-bottom: 0.5rem;
   }
-  .menu__corsi a {
-    display: inline-block;
-    padding: 0.5rem 0.9rem;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 1px var(--line-dark);
-    font-size: var(--t-sm);
+  .menu__sub ul a {
+    display: block;
+    padding: 0.5rem 0;
+    color: var(--muted-dark);
     text-decoration: none;
+    font-weight: 600;
+  }
+  .menu__sub ul a[aria-current] {
+    color: var(--orange);
   }
   .menu__foot {
     margin-top: auto;
-    padding-top: 2rem;
     display: grid;
-    gap: 1rem;
-    justify-items: start;
+    gap: 0.6rem;
+    padding: 1.25rem 1.4rem max(1.25rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-dark);
   }
-  .menu__tel {
-    display: inline-flex;
-    gap: 0.5em;
+  .menu__btn {
+    display: flex;
     align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 3.1rem;
+    border-radius: 0.6rem;
+    font-family: var(--f-display);
+    font-stretch: 125%;
     font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     text-decoration: none;
   }
+  .menu__btn--orange {
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .menu__btn--line {
+    box-shadow: inset 0 0 0 1.5px var(--line-dark);
+    color: var(--paper);
+  }
   @media (prefers-reduced-motion: reduce) {
-    .menu {
+    .menu,
+    .hdr__drop {
       transition: none;
       transform: none;
+      translate: none;
     }
   }
 </style>
