@@ -4,7 +4,9 @@ import Icon from '../../components/Icon.astro';
 import LazyVideo from '../../components/LazyVideo.astro';
 import Marquee from '../../components/Marquee.astro';
 import ProvaSection from '../../components/ProvaSection.astro';
+import HeroFan from '../../components/HeroFan.astro';
 import { corsi, site } from '../../data/site';
+import { poster } from '../../data/media';
 
 const temi = ['theme-ink-2', 'theme-orange', 'theme-paper', 'theme-ink-2', 'theme-orange', 'theme-paper'];
 const ld = {
@@ -26,11 +28,21 @@ const ld = {
   jsonLd={[ld]}
 >
   <section class="page-hero theme-ink">
-    <div class="wrap">
+    <div class="wrap page-hero__split">
+      <div>
       <h1 class="display h-xl">Scegli come<br /><span class="sticker">vuoi volare</span></h1>
       <p class="lead">
         Sei discipline a Cascina, a due passi da Pisa. Tutte si possono iniziare da zero, e la prima lezione è gratuita.
       </p>
+      </div>
+      <HeroFan
+        items={[
+          { src: poster('disc-artistica'), alt: '', label: 'Ginnastica artistica' },
+          { src: poster('disc-pole'), alt: '', label: 'Pole dance' },
+          { src: poster('disc-aerea'), alt: '', label: 'Danza aerea' },
+        ]}
+        badge={{ big: String(corsi.length), small: 'discipline, tutte da zero' }}
+      />
     </div>
   </section>
 

@@ -450,6 +450,17 @@ html.lenis body {
   .btn:hover .btn__arrow {
     transform: rotate(-45deg);
   }
+  /* Su sfondo carta il riempimento color carta sparirebbe: diventa inchiostro */
+  .theme-paper .btn:not(.btn--ink, .btn--ghost):hover {
+    color: var(--paper);
+  }
+  .theme-paper .btn:not(.btn--ink, .btn--ghost):hover .btn__arrow {
+    background: var(--orange);
+    color: var(--ink);
+  }
+}
+.theme-paper .btn:not(.btn--ink, .btn--ghost) {
+  --btn-hover: var(--ink);
 }
 .btn:active {
   transform: scale(0.97);
@@ -523,6 +534,18 @@ html.lenis body {
 }
 .page-hero .lead {
   margin-top: 1.5rem;
+}
+/* Header delle pagine interne: testo a sinistra, ventaglio di foto a destra (da desktop) */
+.page-hero__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+}
+@media (max-width: 900px) {
+  .page-hero__split {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Sezioni in fondo alla pagina: il browser le disegna solo quando servono */

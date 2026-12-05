@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ProvaSection from '../components/ProvaSection.astro';
+import HeroFan from '../components/HeroFan.astro';
 import { site } from '../data/site';
+import { foto } from '../data/media';
 const passi = [
   {
     t: 'Fai la lezione di prova',
@@ -24,7 +26,8 @@ const passi = [
   description="Come iscriversi ai corsi della Ginnasticascina di Cascina (Pisa): lezione di prova gratuita, certificato medico e modulo di iscrizione online."
 >
   <section class="page-hero theme-ink">
-    <div class="wrap">
+    <div class="wrap page-hero__split">
+      <div>
       <h1 class="display h-xl">Entra in<br /><span class="sticker">squadra</span></h1>
       <p class="lead">L’iscrizione si completa online, in pochi minuti. Ecco cosa serve.</p>
       <div class="isc__cta">
@@ -34,6 +37,15 @@ const passi = [
         </a>
         <p class="isc__ext">Si apre la piattaforma esterna della società (cloud32.it).</p>
       </div>
+      </div>
+      <HeroFan
+        items={[
+          { src: foto('ginnastica-artistica-corpo-libero'), alt: 'Ginnasta durante un esercizio a corpo libero' },
+          { src: foto('danza-aerea-tessuti'), alt: 'Allieva in una figura sui tessuti aerei' },
+          { src: foto('ginnastica-artistica-spaccata'), alt: 'Ginnasta in spaccata' },
+        ]}
+        badge={{ big: '1ª', small: 'lezione di prova gratuita' }}
+      />
     </div>
   </section>
 

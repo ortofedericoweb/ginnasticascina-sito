@@ -99,6 +99,7 @@ const tel = site.phone.replace(/\s/g, '');
       © {year} {site.legalName} · {site.address.street}, {site.address.city} ({site.address.province}) · CF {site.cf} · P.IVA {site.piva}
     </p>
     <p>Questo sito non usa cookie di profilazione né strumenti di tracciamento.</p>
+    <p>Sito realizzato da <a href="https://ortografic.it" target="_blank" rel="noopener" class="ftr__credit">Ortografic</a></p>
   </div>
 </footer>
 
@@ -246,6 +247,18 @@ const tel = site.phone.replace(/\s/g, '');
     border-top: 1px solid var(--line-dark);
     font-size: var(--t-xs);
     color: var(--muted-dark);
+  }
+  .ftr__credit {
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 0.25em;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ftr__credit:hover {
+      color: var(--orange);
+    }
   }
   @media (max-width: 960px) {
     .ftr__top {

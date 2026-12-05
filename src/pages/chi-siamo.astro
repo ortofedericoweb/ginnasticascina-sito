@@ -6,6 +6,7 @@ import LazyVideo from '../components/LazyVideo.astro';
 import ProvaSection from '../components/ProvaSection.astro';
 import { site, orari } from '../data/site';
 import { foto } from '../data/media';
+import HeroFan from '../components/HeroFan.astro';
 const tel = site.phone.replace(/\s/g, '');
 ---
 
@@ -14,12 +15,22 @@ const tel = site.phone.replace(/\s/g, '');
   description="La Ginnasticascina è la palestra di ginnastica artistica, acrobatica e pole dance di Cascina (Pisa) dal 1992. Orari, indirizzo in Viale Lombardia 1 e contatti."
 >
   <section class="page-hero theme-ink">
-    <div class="wrap">
+    <div class="wrap page-hero__split">
+      <div>
       <h1 class="display h-xl">Dal {site.founded}<br /><span class="sticker" style="--tilt:-2deg">a Cascina</span></h1>
       <p class="lead">
         Una società sportiva dilettantistica nata per far scoprire a tutti il piacere di muoversi: dai più piccoli agli
         adulti, da chi non ha mai fatto una capovolta a chi prepara le gare.
       </p>
+      </div>
+      <HeroFan
+        items={[
+          { src: foto('ginnastica-artistica-trave-bambine'), alt: 'Bambine in allenamento sulla trave', label: 'Allenamenti' },
+          { src: foto('ginnastica-artistica-salto-gara'), alt: 'Ginnasta in volo durante un salto in gara', label: 'Gare' },
+          { src: foto('pole-dance-palestra'), alt: 'Allieva di pole dance in palestra', label: 'Prime volte' },
+        ]}
+        badge={{ big: String(new Date().getFullYear() - Number(site.founded)), small: 'anni di palestra a Cascina' }}
+      />
     </div>
   </section>
 

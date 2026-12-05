@@ -33,6 +33,15 @@ import { site } from '../data/site';
     transition: transform 0.6s var(--ease-expo);
     pointer-events: none;
   }
+  /* Da tablet in su sta nell'angolo in basso a destra, fuori dal centro della pagina */
+  @media (min-width: 761px) {
+    .dock {
+      left: auto;
+      right: var(--gutter);
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+      translate: none;
+    }
+  }
   .dock[data-show] {
     transform: none;
     pointer-events: auto;

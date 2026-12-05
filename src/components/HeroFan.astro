@@ -1,0 +1,160 @@
+---
+// Ventaglio di tre foto inclinate per la parte destra degli header delle pagine interne (solo da desktop)
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Item {
+  src: ImageMetadata;
+  alt: string;
+  label?: string;
+}
+interface Props {
+  items: [Item, Item, Item];
+  badge?: { big: string; small: string };
+}
+const { items, badge } = Astro.props;
+---
+
+<div class="fan">
+  {
+    items.map((it, i) => (
+      <figure class={`fan__ph fan__ph--${i + 1}`}>
+        <Image src={it.src} alt={it.alt} widths={[320, 480, 640]} sizes="(max-width: 900px) 1px, 20vw" format="webp" quality={68} />
+        {it.label && <figcaption class="fan__label">{it.label}</figcaption>}
+      </figure>
+    ))
+  }
+  {
+    badge && (
+      <p class="fan__badge">
+        <strong>{badge.big}</strong>
+        <span>{badge.small}</span>
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .fan {
+    position: relative;
+    width: 100%;
+    max-width: 32rem;
+    aspect-ratio: 1 / 0.95;
+    margin-left: auto;
+    margin-right: clamp(0.5rem, 2vw, 2rem);
+  }
+  .fan__ph {
+    position: absolute;
+    width: 52%;
+    margin: 0;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background: var(--ink-3);
+    box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.7);
+    rotate: var(--rot);
+    transition:
+      rotate 0.6s var(--ease-expo),
+      translate 0.6s var(--ease-expo),
+      scale 0.6s var(--ease-expo);
+  }
+  .fan__ph :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .fan__ph--1 {
+    left: 0;
+    top: 14%;
+    --rot: -8deg;
+    z-index: 1;
+  }
+  .fan__ph--2 {
+    left: 26%;
+    top: 0;
+    --rot: 3deg;
+    z-index: 3;
+  }
+  .fan__ph--3 {
+    right: 0;
+    top: 20%;
+    --rot: 10deg;
+    z-index: 2;
+  }
+  .fan__label {
+    position: absolute;
+    left: 0.7rem;
+    bottom: 0.7rem;
+    padding: 0.35em 0.7em;
+    border-radius: 0.4rem;
+    background: var(--orange);
+    color: var(--ink);
+    font-family: var(--f-display);
+    font-stretch: 118%;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  /* La prima foto ha l'etichetta in alto: in basso c'è il bollino */
+  .fan__ph--1 .fan__label {
+    top: 0.7rem;
+    bottom: auto;
+  }
+  .fan__badge {
+    position: absolute;
+    z-index: 4;
+    left: 2%;
+    bottom: 0;
+    width: 8.5rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--ink);
+    rotate: -10deg;
+    box-shadow: 0 20px 40px -16px rgb(0 0 0 / 0.6);
+  }
+  .fan__badge strong {
+    font-family: var(--f-display);
+    font-stretch: 62%;
+    font-weight: 800;
+    font-size: 3rem;
+    line-height: 0.85;
+  }
+  .fan__badge span {
+    font-weight: 700;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    max-width: 7rem;
+    margin-top: 0.3rem;
+  }
+  /* Passando con il mouse le foto si aprono a ventaglio */
+  @media (hover: hover) and (pointer: fine) {
+    .fan:hover .fan__ph--1 {
+      rotate: -12deg;
+      translate: -0.75rem 0;
+    }
+    .fan:hover .fan__ph--3 {
+      rotate: 14deg;
+      translate: 0.75rem 0;
+    }
+    .fan__ph:hover {
+      scale: 1.04;
+    }
+  }
+  @media (max-width: 900px) {
+    .fan {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fan__ph {
+      transition: none;
+    }
+  }
+</style>

@@ -21,14 +21,11 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
     <nav class="hdr__nav" aria-label="Principale">
       <ul role="list">
         <li class="hdr__drop-item" data-drop>
-          <button
-            class="hdr__link"
-            aria-expanded="false"
-            aria-controls="tendina-corsi"
-            data-drop-btn
-            data-current={isActive('/corsi/') ? '' : undefined}
-          >
-            Corsi <Icon name="chevron-down" class="hdr__chev" />
+          <a href="/corsi/" class="hdr__link hdr__link--drop" aria-current={isActive('/corsi/') ? 'page' : undefined}>
+            Corsi
+          </a>
+          <button class="hdr__chev-btn" aria-expanded="false" aria-controls="tendina-corsi" aria-label="Mostra l'elenco dei corsi" data-drop-btn>
+            <Icon name="chevron-down" class="hdr__chev" />
           </button>
           <div class="hdr__drop" id="tendina-corsi" data-drop-panel>
             <ul role="list" class="drop__list">
@@ -154,14 +151,21 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
   const btn = item?.querySelector<HTMLButtonElement>('[data-drop-btn]');
   const panel = item?.querySelector<HTMLElement>('[data-drop-panel]');
   if (item && btn && panel) {
+    let timer = 0;
     const set = (open: boolean) => {
+      clearTimeout(timer);
       btn.setAttribute('aria-expanded', String(open));
       panel.toggleAttribute('data-open', open);
+      item.toggleAttribute('data-expanded', open);
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      item.addEventListener('mouseenter', () => btn.setAttribute('aria-expanded', 'true'));
-      item.addEventListener('mouseleave', () => set(false));
+      // Si chiude con un attimo di ritardo: il puntatore può fare una curva verso la tendina
+      item.addEventListener('mouseenter', () => set(true));
+      item.addEventListener('mouseleave', () => {
+        clearTimeout(timer);
+        timer = window.setTimeout(() => set(false), 250);
+      });
     }
     item.addEventListener('focusout', (e) => {
       if (!item.contains(e.relatedTarget as Node)) set(false);
@@ -219,14 +223,26 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
       0 12px 30px -12px rgb(0 0 0 / 0.5);
   }
   .hdr__logo {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
     text-decoration: none;
-    font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.08rem);
+    font-size: clamp(1.05rem, 0.96rem + 0.35vw, 1.2rem);
     margin-right: auto;
+  }
+  /* La voce "Corsi" occupa tutta l'altezza della barra: scendendo verso la tendina il puntatore non la lascia */
+  .hdr__nav {
+    display: flex;
+    align-self: stretch;
   }
   .hdr__nav > ul {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: clamp(0.25rem, 0.1rem + 0.7vw, 1rem);
+  }
+  .hdr__nav > ul > li {
+    display: flex;
+    align-items: center;
   }
   .hdr__link {
     position: relative;
@@ -255,14 +271,27 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
     transition: transform 0.25s var(--ease-expo);
   }
   .hdr__link[aria-current],
-  .hdr__link[data-current],
-  .hdr__link[aria-expanded='true'] {
+  .hdr__drop-item[data-expanded] .hdr__link {
     color: var(--orange);
   }
   .hdr__link[aria-current]::after,
-  .hdr__link[data-current]::after,
-  .hdr__link[aria-expanded='true']::after {
+  .hdr__drop-item[data-expanded] .hdr__link::after {
     transform: none;
+  }
+  .hdr__link--drop {
+    padding-right: 0.1rem;
+  }
+  .hdr__chev-btn {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 2.2rem;
+    margin-right: 0.2rem;
+    color: var(--paper);
+    border-radius: 0.4rem;
+  }
+  .hdr__drop-item[data-expanded] .hdr__chev-btn {
+    color: var(--orange);
   }
   @media (hover: hover) and (pointer: fine) {
     .hdr__link:hover {
@@ -275,7 +304,7 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
   .hdr__chev {
     transition: rotate 0.3s var(--ease-expo);
   }
-  .hdr__link[aria-expanded='true'] .hdr__chev {
+  .hdr__drop-item[data-expanded] .hdr__chev {
     rotate: 180deg;
   }
 
@@ -303,6 +332,7 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
     white-space: nowrap;
     transition:
       background-color 0.2s ease,
+      padding 0.35s var(--ease-expo),
       transform 0.2s var(--ease-enter);
   }
   .hdr__btn--orange {
@@ -314,6 +344,10 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
     color: var(--ink);
   }
   @media (hover: hover) and (pointer: fine) {
+    /* All'hover il pulsante si allarga un poco */
+    .hdr__btn:hover {
+      padding-inline: 1.4rem;
+    }
     .hdr__btn--orange:hover {
       background: var(--orange-hot);
     }
@@ -372,10 +406,10 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
     left: 0;
     right: 0;
     bottom: 100%;
-    height: 0.6rem;
+    height: 0.8rem;
   }
   .hdr__drop[data-open],
-  .hdr__drop-item:focus-within .hdr__drop {
+  .hdr__drop-item:has(:focus-visible) .hdr__drop {
     display: grid;
     opacity: 1;
     translate: 0 0;
@@ -389,7 +423,7 @@ const altri = nav.filter((n) => n.href !== '/corsi/');
   }
   @starting-style {
     .hdr__drop[data-open],
-    .hdr__drop-item:focus-within .hdr__drop,
+    .hdr__drop-item:has(:focus-visible) .hdr__drop,
     .hdr__drop-item:hover .hdr__drop {
       opacity: 0;
       translate: 0 -0.5rem;

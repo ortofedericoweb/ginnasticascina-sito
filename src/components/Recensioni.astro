@@ -77,6 +77,15 @@ const tilt = [-2, 1.5, -1, 2];
     color: var(--paper);
     transform: rotate(var(--r));
     box-shadow: 0 24px 50px -24px rgb(21 17 13 / 0.6);
+    transition:
+      scale 0.45s var(--ease-expo),
+      box-shadow 0.45s var(--ease-expo);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rev__card figure:hover {
+      scale: 1.04;
+      box-shadow: 0 34px 60px -24px rgb(21 17 13 / 0.7);
+    }
   }
   .rev__card:nth-child(even) figure {
     background: var(--paper);

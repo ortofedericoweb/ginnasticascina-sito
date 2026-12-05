@@ -202,15 +202,17 @@ const faqLd = {
         {
           nuvola.map((p) => (
             <figure class:list={['cloud__ph', p.cls]} data-depth>
-              <Image
-                src={foto(p.n)}
-                alt={p.alt}
-                widths={[240, 360, 480]}
-                sizes="(max-width: 700px) 40vw, 18vw"
-                format="webp"
-                quality={70}
-                loading="lazy"
-              />
+              <span class="cloud__in">
+                <Image
+                  src={foto(p.n)}
+                  alt={p.alt}
+                  widths={[240, 360, 480]}
+                  sizes="(max-width: 700px) 40vw, 18vw"
+                  format="webp"
+                  quality={70}
+                  loading="lazy"
+                />
+              </span>
             </figure>
           ))
         }
@@ -657,6 +659,8 @@ const faqLd = {
   }
   .cloud__stage {
     position: relative;
+    max-width: 92rem;
+    margin-inline: auto;
     min-height: max(110svh, 52rem);
     display: grid;
     place-items: center;
@@ -678,10 +682,27 @@ const faqLd = {
     position: absolute;
     z-index: 1;
     width: clamp(7.5rem, 5rem + 9vw, 16rem);
+    margin: 0;
+    transform: rotate(var(--rot, 0deg));
+  }
+  /* Involucro interno: GSAP muove la figura, l'hover ingrandisce questo */
+  .cloud__in {
+    display: block;
     border-radius: 0.6rem;
     overflow: hidden;
     box-shadow: 0 20px 40px -16px rgb(21 17 13 / 0.45);
-    transform: rotate(var(--rot, 0deg));
+    transition:
+      scale 0.5s var(--ease-expo),
+      box-shadow 0.5s var(--ease-expo);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cloud__ph:hover {
+      z-index: 3;
+    }
+    .cloud__ph:hover .cloud__in {
+      scale: 1.08;
+      box-shadow: 0 30px 60px -18px rgb(21 17 13 / 0.55);
+    }
   }
   .cloud__ph :global(img) {
     width: 100%;
@@ -689,12 +710,12 @@ const faqLd = {
     aspect-ratio: 4 / 5;
     object-fit: cover;
   }
-  .p1 { top: 6%; left: 4%; --rot: -6deg; }
-  .p2 { top: 4%; right: 7%; --rot: 5deg; width: clamp(8rem, 5rem + 10vw, 17rem); }
-  .p3 { bottom: 8%; left: 9%; --rot: 4deg; }
-  .p4 { bottom: 5%; right: 4%; --rot: -4deg; }
-  .p5 { top: 38%; left: -2%; --rot: 3deg; width: clamp(6rem, 4rem + 6vw, 11rem); }
-  .p6 { top: 40%; right: -1%; --rot: -7deg; width: clamp(6rem, 4rem + 6vw, 11rem); }
+  .p1 { top: 6%; left: 7%; --rot: -6deg; }
+  .p2 { top: 4%; right: 9%; --rot: 5deg; width: clamp(8rem, 5rem + 10vw, 17rem); }
+  .p3 { bottom: 8%; left: 12%; --rot: 4deg; }
+  .p4 { bottom: 5%; right: 8%; --rot: -4deg; }
+  .p5 { top: 38%; left: 2.5%; --rot: 3deg; width: clamp(6rem, 4rem + 6vw, 11rem); }
+  .p6 { top: 40%; right: 2.5%; --rot: -7deg; width: clamp(6rem, 4rem + 6vw, 11rem); }
   .p7 { top: 2%; left: 38%; --rot: 2deg; width: clamp(5.5rem, 4rem + 5vw, 10rem); }
   @media (max-width: 760px) {
     .cloud__stage {
